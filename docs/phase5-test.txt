@@ -1,0 +1,24 @@
+SCM-4220 Phase 5 evidence
+Date: 2026-12-14
+
+BUILD
+Command: dotnet build src/ServiceA/ServiceA.csproj --no-restore
+Result: SUCCESS, 0 errors (one dependency advisory warning remained).
+
+JWT IMPLEMENTATION
+- JWT issuer signing key loaded from JWT_SIGNING_KEY environment variable.
+- JWT issuer from JWT_ISSUER.
+- JWT audience from JWT_AUDIENCE.
+- Signature, expiry, issuer, and audience validation enabled.
+- ClockSkew is zero.
+- REST controllers require authentication.
+- PUT and DELETE require role admin.
+- POST /admin/reset requires role admin.
+- WebSocket handshake accepts Authorization header or access_token query parameter and requires authentication.
+
+TOKEN GENERATION
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-tokens.ps1 -SigningKey <at-least-32-character-key>
+The script generates separate user and admin tokens and never writes a signing key or token to Git.
+
+RUNTIME LIMIT
+No runtime pass/fail counts are claimed. Windows Application Control returned 0x800711C7 while loading rebuilt ServiceA.dll from both Desktop and C:\Temp, so JWT HTTP/WebSocket runtime checks could not execute in this session.

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceA.Models;
 using ServiceA.Services;
@@ -5,6 +6,7 @@ using ServiceA.Services;
 namespace ServiceA.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/enrolments")]
 [Produces("application/json")]
 public sealed class EnrolmentsController : ControllerBase
@@ -35,6 +37,7 @@ public sealed class EnrolmentsController : ControllerBase
     public async Task<IActionResult> GetById(Guid id) => Map(await _enrolments.GetAsync(id));
 
     /// <summary>Replace team, course, and seats on an active enrolment.</summary>
+    [Authorize(Roles = "admin")]
     [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
@@ -44,6 +47,7 @@ public sealed class EnrolmentsController : ControllerBase
         Map(await _enrolments.UpdateAsync(id, request));
 
     /// <summary>Cancel an enrolment. The record stays and no longer counts as active.</summary>
+    [Authorize(Roles = "admin")]
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]

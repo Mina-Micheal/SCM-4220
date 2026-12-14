@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceA.Models;
 using ServiceA.Services;
@@ -9,6 +10,7 @@ namespace ServiceA.Controllers;
 /// Phase 5 restricts it to the admin role.
 /// </summary>
 [ApiController]
+[Authorize(Roles = "admin")]
 [Route("admin")]
 [Produces("application/json")]
 public sealed class AdminController : ControllerBase

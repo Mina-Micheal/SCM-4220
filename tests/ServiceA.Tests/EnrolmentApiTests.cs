@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace ServiceA.Tests;
@@ -18,8 +19,36 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
 
     public EnrolmentApiTests(WebApplicationFactory<Program> factory)
     {
+        Environment.SetEnvironmentVariable("JWT_SIGNING_KEY", "SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS");
+        Environment.SetEnvironmentVariable("JWT_ISSUER", "scm-4220-local");
+        Environment.SetEnvironmentVariable("JWT_AUDIENCE", "scm-4220-api");
         _client = factory.CreateClient();
+        _client.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateAdminToken());
     }
+
+    private static string CreateAdminToken()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var header = Base64Url(JsonSerializer.SerializeToUtf8Bytes(new { alg = "HS256", typ = "JWT" }));
+        var claims = new Dictionary<string, object>
+        {
+            ["sub"] = "test-admin",
+            ["role"] = "admin",
+            ["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] = "admin",
+            ["iss"] = "scm-4220-local",
+            ["aud"] = "scm-4220-api",
+            ["exp"] = now + 3600,
+            ["iat"] = now
+        };
+        var payload = Base64Url(JsonSerializer.SerializeToUtf8Bytes(claims));
+        var unsigned = $"{header}.{payload}";
+        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes("SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS"));
+        var signature = Base64Url(hmac.ComputeHash(Encoding.UTF8.GetBytes(unsigned)));
+        return $"{unsigned}.{signature}";
+    }
+
+    private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
 
     [Fact]
     public async Task Create_Returns201_AndGetReturnsTheSameEnrolment()

@@ -2,6 +2,10 @@ using System.Reflection;
 using CoreWCF;
 using CoreWCF.Channels;
 using CoreWCF.Configuration;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Security.Claims;
+using System.Text;
 using ServiceA.Configuration;
 using ServiceA.Services;
 using ServiceA.Storage;
@@ -11,6 +15,31 @@ using ServiceA.Soap;
 var builder = WebApplication.CreateBuilder(args);
 
 var assignment = AssignmentConfigLoader.Load(builder);
+
+var jwtKey = builder.Configuration["JWT_SIGNING_KEY"];
+var jwtIssuer = builder.Configuration["JWT_ISSUER"];
+var jwtAudience = builder.Configuration["JWT_AUDIENCE"];
+if (string.IsNullOrWhiteSpace(jwtKey) || string.IsNullOrWhiteSpace(jwtIssuer) || string.IsNullOrWhiteSpace(jwtAudience))
+    throw new InvalidOperationException("JWT_SIGNING_KEY, JWT_ISSUER, and JWT_AUDIENCE are required environment variables.");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.RequireHttpsMetadata = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+            ValidateIssuer = true,
+            ValidIssuer = jwtIssuer,
+            ValidateAudience = true,
+            ValidAudience = jwtAudience,
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero,
+            RoleClaimType = ClaimTypes.Role
+        };
+    });
+builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton(assignment);
 builder.Services.AddSingleton<InMemoryEnrolmentStore>();
@@ -44,10 +73,29 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+app.Use(async (context, next) =>
+{
+    if (!context.Request.Headers.ContainsKey("Authorization") &&
+        context.Request.Query.TryGetValue("access_token", out var accessToken))
+    {
+        context.Request.Headers.Authorization = $"Bearer {accessToken}";
+    }
+    await next();
+});
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseWebSockets();
 var knownResources = assignment.Resources.Select(resource => resource.ResourceId).ToHashSet(StringComparer.Ordinal);
 var webSockets = app.Services.GetRequiredService<WebSocketHub>();
-app.Map("/ws", context => webSockets.HandleAsync(context, knownResources));
+app.Map("/ws", context =>
+{
+    if (context.User.Identity?.IsAuthenticated != true)
+    {
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
+    }
+    return webSockets.HandleAsync(context, knownResources);
+});
 
 // Swagger stays on for the assignment demo, including outside Development.
 app.UseServiceModel(options =>
