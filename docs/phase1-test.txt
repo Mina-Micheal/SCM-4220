@@ -1,0 +1,21 @@
+SCM-4220 Phase 1 evidence
+Date: 2026-12-14
+
+BUILD
+Build command: dotnet build SCM-4220.sln
+Result: SUCCESS (0 errors)
+Warning: resolved before final build by null guard; final build/build tool reported Build successful.
+
+AUTOMATED TEST ATTEMPT
+Command: dotnet test SCM-4220.sln --no-build --logger "console;verbosity=normal"
+Result: NOT EXECUTED - Windows Application Control returned 0x800711C7 while loading ServiceA.Tests.dll.
+No test pass/fail counts are claimed.
+A second attempt through Visual Studio vstest.console.exe returned the same policy error.
+
+MANUAL RUNTIME CHECK
+1. POST /admin/reset -> 200, assignment 4220, limit 5, capacities 4240/4245/4250
+2. POST /api/enrolments team-1 / 4220-R1 / 5 -> 201, status Active
+3. GET /api/enrolments/{id} -> 200, same id/team/course/seats/status
+4. Exported /swagger/v1/swagger.json -> docs/openapi.json
+
+Environment limitation: the test process can compile the xUnit assembly, but Windows Application Control prevents the test host from loading any locally built test assembly in this session. Re-run dotnet test SCM-4220.sln from an approved machine/session; tests are real and no results are fabricated.

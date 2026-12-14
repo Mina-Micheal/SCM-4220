@@ -75,7 +75,7 @@ public sealed class EnrolmentExampleOperationFilter : IOperationFilter
         if (operation.RequestBody?.Content is null)
             return;
 
-        if (operation.RequestBody.Content.TryGetValue("application/json", out var media))
+        if (operation.RequestBody.Content.TryGetValue("application/json", out var media) && media is not null)
             SetExample(media, json);
     }
 
