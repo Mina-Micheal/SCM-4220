@@ -1,0 +1,58 @@
+using System.Reflection;
+using ServiceA.Configuration;
+using ServiceA.Services;
+using ServiceA.Storage;
+using ServiceA.Swagger;
+
+var builder = WebApplication.CreateBuilder(args);
+
+var assignment = AssignmentConfigLoader.Load(builder);
+
+builder.Services.AddSingleton(assignment);
+builder.Services.AddSingleton<InMemoryEnrolmentStore>();
+builder.Services.AddSingleton<EnrolmentService>();
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
+    {
+        Title = "SCM-4220 Service A - Enrolments",
+        Version = "v1",
+        Description =
+            "Training enrolments (Service A). " +
+            "Rules loaded from assignment-config.json: seats must be 1..maxSeatsPerEnrolment, " +
+            "and a team may have only one active enrolment per course. " +
+            "DELETE cancels an enrolment. Seat-pool capacity is enforced with Service B from phase 2."
+    });
+
+    options.OperationFilter<EnrolmentExampleOperationFilter>();
+
+    var xmlName = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlName);
+    if (File.Exists(xmlPath))
+        options.IncludeXmlComments(xmlPath);
+});
+
+var app = builder.Build();
+
+// Swagger stays on for the assignment demo, including outside Development.
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Service A enrolments");
+    options.RoutePrefix = "swagger";
+});
+
+app.MapControllers();
+
+app.Logger.LogInformation(
+    "Assignment {Number} ({Project}). Max seats per enrolment: {Max}. Courses: {Courses}",
+    assignment.AssignmentNumber,
+    assignment.Project,
+    assignment.MaxSeatsPerEnrolment,
+    string.Join(", ", assignment.Resources.Select(resource => $"{resource.ResourceId}={resource.InitialCapacity}")));
+
+app.Run();
+
+public partial class Program { }

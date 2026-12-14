@@ -1,0 +1,10 @@
+{
+  "assignmentNumber": 4220,
+  "project": "Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)",
+  "maxSeatsPerEnrolment": 5,
+  "resources": [
+    { "resourceId": "4220-R1", "initialCapacity": 4240 },
+    { "resourceId": "4220-R2", "initialCapacity": 4245 },
+    { "resourceId": "4220-R3", "initialCapacity": 4250 }
+  ]
+}

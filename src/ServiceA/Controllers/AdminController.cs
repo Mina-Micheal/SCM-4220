@@ -1,0 +1,24 @@
+using Microsoft.AspNetCore.Mvc;
+using ServiceA.Models;
+using ServiceA.Services;
+
+namespace ServiceA.Controllers;
+
+/// <summary>
+/// Phase 1 leaves this open so tests can restore seed state.
+/// Phase 5 restricts it to the admin role.
+/// </summary>
+[ApiController]
+[Route("admin")]
+[Produces("application/json")]
+public sealed class AdminController : ControllerBase
+{
+    private readonly EnrolmentService _enrolments;
+
+    public AdminController(EnrolmentService enrolments) => _enrolments = enrolments;
+
+    /// <summary>Drop every enrolment and report the seed values loaded from assignment-config.json.</summary>
+    [HttpPost("reset")]
+    [ProducesResponseType(typeof(ResetResponse), StatusCodes.Status200OK)]
+    public ActionResult<ResetResponse> Reset() => Ok(_enrolments.Reset());
+}
