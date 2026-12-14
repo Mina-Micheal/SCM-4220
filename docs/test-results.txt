@@ -1,0 +1,152 @@
+SCM-4220 container test run: 2026-12-15T00:50:21.3806289+02:00
+Docker image: mcr.microsoft.com/dotnet/sdk:10.0
+  Determining projects to restore...
+  Restored /workspace/src/SoapClient/SoapClient.csproj (in 224 ms).
+  Restored /workspace/src/WsClient/WsClient.csproj (in 224 ms).
+/workspace/tests/ServiceA.Tests/ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/workspace/SCM-4220.sln]
+/workspace/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/workspace/SCM-4220.sln]
+  Restored /workspace/src/ServiceB/ServiceB.csproj (in 36.98 sec).
+  Restored /workspace/src/ServiceA/ServiceA.csproj (in 36.99 sec).
+  Restored /workspace/tests/ServiceA.Tests/ServiceA.Tests.csproj (in 37 sec).
+/workspace/tests/ServiceA.Tests/ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+/workspace/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  ServiceB -> /workspace/src/ServiceB/bin/Debug/net10.0/ServiceB.dll
+  ServiceA -> /workspace/src/ServiceA/bin/Debug/net10.0/ServiceA.dll
+  ServiceA.Tests -> /workspace/tests/ServiceA.Tests/bin/Debug/net10.0/ServiceA.Tests.dll
+Test run for /workspace/tests/ServiceA.Tests/bin/Debug/net10.0/ServiceA.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.26]   Discovering: ServiceA.Tests
+[xUnit.net 00:00:00.35]   Discovered:  ServiceA.Tests
+[xUnit.net 00:00:00.39]   Starting:    ServiceA.Tests
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://127.0.0.1:0'.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:45347
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/tests/ServiceA.Tests/bin/Debug/net10.0
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+      No XML encryptor configured. Key {01001483-9e53-4394-a876-73c0f7cb2675} may be persisted to storage in unencrypted form.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://127.0.0.1:0'.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/enrolments.svc
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:46497
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/tests/ServiceA.Tests/bin/Debug/net10.0
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'InvalidArgument' with detail 'Unknown resourceId 'unknown-resource'.' raised.
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Enrolment 'grpc-contract-enrolment' was already released.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'seats must be greater than zero.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Unknown resourceId 'no-such-resource'.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity for '4220-R1'.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity for '4220-R1'.' raised.
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed ServiceA.Tests.RequiredIntegrationTests.SoapEndpointReflectsRestCreatedEnrolmentAndReturnsSoap11FaultForUnknownResource [1 s]
+  Passed ServiceA.Tests.RequiredIntegrationTests.GrpcCapacityContract_ReserveAdjustReleaseRejectsDuplicateAndInvalidRequests [46 ms]
+  Passed ServiceA.Tests.RequiredIntegrationTests.WebSocketSubscriptionValidatesInputsAndReceivesThreeEventsOnOneConnection [109 ms]
+  Passed ServiceA.Tests.RequiredIntegrationTests.InsufficientCapacity_RejectsCreateAndUpdateWithoutChangingEitherState [42 ms]
+  Passed ServiceA.Tests.GrpcFailureTests.UnavailableRelease_Returns503AndLeavesEnrolmentActive [143 ms]
+  Passed ServiceA.Tests.GrpcFailureTests.UnavailableReserve_Returns503AndDoesNotCreateEnrolment [110 ms]
+  Passed ServiceA.Tests.GrpcFailureTests.UnavailableAdjust_Returns503AndLeavesEnrolmentAndCapacityUnchanged [105 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Get_MalformedId_Returns404 [15 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_RejectsMissingTeam_UnknownCourse_AndNonPositiveSeats [46 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Delete_CancelsEnrolment_AndAllowsANewActiveEnrolment [26 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Delete_SecondTime_Returns409_AndLeavesCancelled [18 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Delete_Unknown_Returns404 [8 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_SecondActiveEnrolmentForSameTeamAndCourse_Returns409 [12 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_Returns201_AndGetReturnsTheSameEnrolment [15 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_Unknown_Returns404 [9 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_SeatLimitViolation_Returns400_AndLeavesStateUnchanged [15 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_DuplicateActiveEnrolment_Returns409_AndLeavesStateUnchanged [18 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_ChangesSeats_WithoutConflictingWithItself [29 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:03.51]   Finished:    ServiceA.Tests
+  Passed ServiceA.Tests.EnrolmentApiTests.Reset_ClearsEnrolments_AndEchoesAssignmentConfig [39 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.OpenApi_IncludesRequestAndResponseExamples_AndIsExported [225 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_Cancelled_Returns409 [37 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Jwt_MissingInvalidExpiredWrongAudienceAndUserRoleReturn401Or403 [21 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.SeatLimit_FollowsAssignmentConfig [16 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Get_UnknownId_Returns404 [9 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_AllowsSameTeamOnAnotherCourse_AndAnotherTeamOnSameCourse [18 ms]
+
+Test Run Successful.
+Total tests: 25
+     Passed: 25
+ Total time: 4.5236 Seconds
+
+Docker exit code: 0

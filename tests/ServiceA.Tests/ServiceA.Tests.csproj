@@ -20,7 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\..\src\ServiceA\ServiceA.csproj" />
+    <ProjectReference Include="..\..\src\ServiceB\ServiceB.csproj" Aliases="ServiceBRef" />
   </ItemGroup>
 
 </Project>

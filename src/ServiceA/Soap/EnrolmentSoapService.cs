@@ -6,9 +6,9 @@ namespace ServiceA.Soap;
 
 public sealed class EnrolmentSoapService : IEnrolmentSoap
 {
-    private readonly CapacityClient _capacity;
+    private readonly ICapacityClient _capacity;
 
-    public EnrolmentSoapService(CapacityClient capacity) => _capacity = capacity;
+    public EnrolmentSoapService(ICapacityClient capacity) => _capacity = capacity;
 
     public SoapAvailability GetAvailability(string resourceId)
     {

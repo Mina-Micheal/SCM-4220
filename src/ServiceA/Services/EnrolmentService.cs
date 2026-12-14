@@ -24,11 +24,11 @@ public sealed class EnrolmentService
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly InMemoryEnrolmentStore _store;
     private readonly AssignmentConfig _config;
-    private readonly CapacityClient _capacity;
+    private readonly ICapacityClient _capacity;
     private readonly WebSocketHub _webSockets;
     private readonly HashSet<string> _courseIds;
 
-    public EnrolmentService(InMemoryEnrolmentStore store, AssignmentConfig config, CapacityClient capacity, WebSocketHub webSockets)
+    public EnrolmentService(InMemoryEnrolmentStore store, AssignmentConfig config, ICapacityClient capacity, WebSocketHub webSockets)
     {
         _store = store;
         _config = config;

@@ -11,45 +11,20 @@ namespace ServiceA.Tests;
 /// Phase 1 HTTP tests. The seat limit and course ids come from assignment-config.json.
 /// With the committed file, the seat-limit test accepts 5 seats and rejects 6.
 /// </summary>
-public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
+[Collection(ServiceIntegrationCollection.Name)]
+public class EnrolmentApiTests
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
     private readonly HttpClient _client;
 
-    public EnrolmentApiTests(WebApplicationFactory<Program> factory)
+    public EnrolmentApiTests(IntegrationFixture fixture)
     {
-        Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Testing");
-        Environment.SetEnvironmentVariable("JWT_SIGNING_KEY", "SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS");
-        Environment.SetEnvironmentVariable("JWT_ISSUER", "scm-4220-local");
-        Environment.SetEnvironmentVariable("JWT_AUDIENCE", "scm-4220-api");
-        _client = factory.CreateClient();
+        _client = fixture.ServiceAFactory.CreateClient();
         _client.DefaultRequestHeaders.Authorization =
-            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateAdminToken());
+            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", IntegrationFixture.CreateToken("admin", 3600));
     }
 
-    private static string CreateAdminToken()
-    {
-        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        var header = Base64Url(JsonSerializer.SerializeToUtf8Bytes(new { alg = "HS256", typ = "JWT" }));
-        var claims = new Dictionary<string, object>
-        {
-            ["sub"] = "test-admin",
-            ["role"] = "admin",
-            ["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] = "admin",
-            ["iss"] = "scm-4220-local",
-            ["aud"] = "scm-4220-api",
-            ["exp"] = now + 3600,
-            ["iat"] = now
-        };
-        var payload = Base64Url(JsonSerializer.SerializeToUtf8Bytes(claims));
-        var unsigned = $"{header}.{payload}";
-        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes("SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS"));
-        var signature = Base64Url(hmac.ComputeHash(Encoding.UTF8.GetBytes(unsigned)));
-        return $"{unsigned}.{signature}";
-    }
-
-    private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
 
 
     [Fact]
@@ -361,26 +336,26 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
         var invalid = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
         Assert.Equal(HttpStatusCode.Unauthorized, invalid.StatusCode);
 
-        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateToken("user", "scm-4220-api", -3600));
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", IntegrationFixture.CreateToken("user", -3600));
         var expired = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
         Assert.Equal(HttpStatusCode.Unauthorized, expired.StatusCode);
 
-        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateToken("user", "wrong-audience", 3600));
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateTokenWithAudience("user", "wrong-audience", 3600));
         var wrongAudience = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
         Assert.Equal(HttpStatusCode.Unauthorized, wrongAudience.StatusCode);
 
-        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateToken("user", "scm-4220-api", 3600));
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", IntegrationFixture.CreateToken("user", 3600));
         var forbidden = await _client.PutAsJsonAsync("/api/enrolments/00000000-0000-0000-0000-000000000001", new { teamId = "team", courseId = "4220-R1", seats = 1 });
         Assert.Equal(HttpStatusCode.Forbidden, forbidden.StatusCode);
 
-        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateAdminToken());
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", IntegrationFixture.CreateToken("admin", 3600));
     }
 
-    private static string CreateToken(string role, string audience, int lifetimeSeconds)
+    private static string CreateTokenWithAudience(string role, string audience, int lifetimeSeconds)
     {
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         var header = Base64Url(JsonSerializer.SerializeToUtf8Bytes(new { alg = "HS256", typ = "JWT" }));
-        var claims = new Dictionary<string, object>
+        var payload = Base64Url(JsonSerializer.SerializeToUtf8Bytes(new Dictionary<string, object>
         {
             ["sub"] = "test",
             ["role"] = role,
@@ -389,12 +364,13 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
             ["aud"] = audience,
             ["exp"] = now + lifetimeSeconds,
             ["iat"] = now
-        };
-        var payload = Base64Url(JsonSerializer.SerializeToUtf8Bytes(claims));
+        }));
         var unsigned = $"{header}.{payload}";
-        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes("SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS"));
+        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(IntegrationFixture.SigningKey));
         return $"{unsigned}.{Base64Url(hmac.ComputeHash(Encoding.UTF8.GetBytes(unsigned)))}";
     }
+
+    private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
 
     private async Task<SeedDto> ResetAsync()
     {

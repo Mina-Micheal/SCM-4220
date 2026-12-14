@@ -14,16 +14,22 @@ public sealed class CapacityState
         var path = ResolveConfigPath();
         using var stream = File.OpenRead(path);
         using var document = JsonDocument.Parse(stream);
-        var root = document.RootElement;
-        _remaining = new Dictionary<string, int>(StringComparer.Ordinal);
-        _initial = new Dictionary<string, int>(StringComparer.Ordinal);
-        foreach (var resource in root.GetProperty("resources").EnumerateArray())
-        {
-            var id = resource.GetProperty("resourceId").GetString()!;
-            var capacity = resource.GetProperty("initialCapacity").GetInt32();
-            _initial[id] = capacity;
-            _remaining[id] = capacity;
-        }
+        var resources = document.RootElement.GetProperty("resources").EnumerateArray()
+            .ToDictionary(
+                resource => resource.GetProperty("resourceId").GetString()!,
+                resource => resource.GetProperty("initialCapacity").GetInt32(),
+                StringComparer.Ordinal);
+        _initial = new Dictionary<string, int>(resources, StringComparer.Ordinal);
+        _remaining = new Dictionary<string, int>(resources, StringComparer.Ordinal);
+    }
+
+    public CapacityState(IReadOnlyDictionary<string, int> initialCapacities)
+    {
+        if (initialCapacities.Count == 0 || initialCapacities.Any(resource => string.IsNullOrWhiteSpace(resource.Key) || resource.Value < 1))
+            throw new ArgumentException("At least one named resource with positive capacity is required.", nameof(initialCapacities));
+
+        _initial = new Dictionary<string, int>(initialCapacities, StringComparer.Ordinal);
+        _remaining = new Dictionary<string, int>(initialCapacities, StringComparer.Ordinal);
     }
 
     public bool IsKnown(string resourceId) => _remaining.ContainsKey(resourceId);

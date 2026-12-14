@@ -43,7 +43,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton(assignment);
 builder.Services.AddSingleton<InMemoryEnrolmentStore>();
-builder.Services.AddSingleton<CapacityClient>();
+builder.Services.AddSingleton<ICapacityClient, CapacityClient>();
 builder.Services.AddSingleton<WebSocketHub>();
 builder.Services.AddSingleton<EnrolmentService>();
 builder.Services.AddSingleton<EnrolmentSoapService>();
