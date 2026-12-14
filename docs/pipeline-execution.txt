@@ -1,0 +1,12 @@
+SCM-4220 example pipeline execution
+
+1. Checkout: repository root
+2. dotnet build SCM-4220.sln
+3. dotnet test SCM-4220.sln --no-build
+4. Stop immediately if test exit code is non-zero.
+5. Build scm-4220-service-a:1.0.0 only after tests pass.
+6. Build scm-4220-service-b:1.0.0 only after tests pass.
+7. Load both images into kind scm-4220.
+8. Apply namespace and deployments/services.
+
+This environment did not execute the pipeline end to end because the Windows test host is blocked and Docker/kind availability is unconfirmed. The script's stop-on-failure behavior is implemented and no pass is fabricated.

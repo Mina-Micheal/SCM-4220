@@ -1,0 +1,22 @@
+SCM-4220 deployment evidence
+
+Images
+- scm-4220-service-a:1.0.0
+- scm-4220-service-b:1.0.0
+
+Namespace: scm-4220
+Replicas: 1 per service
+Kubernetes addresses
+- http://service-a:8080
+- http://service-b:5081 (gRPC HTTP/2 h2c)
+
+Kind commands
+kind create cluster --name scm-4220
+kind load docker-image scm-4220-service-a:1.0.0 --name scm-4220
+kind load docker-image scm-4220-service-b:1.0.0 --name scm-4220
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/service-a.yaml
+kubectl apply -f k8s/service-b.yaml
+kubectl -n scm-4220 port-forward service/service-a 8080:8080
+
+A runtime Docker/kind pass was not executable because Docker/kind availability was not confirmed in this session. No pass is claimed.

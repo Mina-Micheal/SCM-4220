@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet restore src/ServiceB/ServiceB.csproj
+RUN dotnet publish src/ServiceB/ServiceB.csproj -c Release -o /out/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+WORKDIR /app
+COPY --from=build /out/publish .
+ENV ASPNETCORE_URLS=http://+:5081
+EXPOSE 5081
+ENTRYPOINT ["dotnet", "ServiceB.dll"]

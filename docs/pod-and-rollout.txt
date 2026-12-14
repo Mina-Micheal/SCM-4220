@@ -1,0 +1,15 @@
+SCM-4220 pod replacement and rolling update example
+
+kubectl -n scm-4220 get pod -l app=service-a
+# delete pod:
+kubectl -n scm-4220 delete pod <service-a-pod>
+# wait for replacement:
+kubectl -n scm-4220 wait --for=condition=Ready pod -l app=service-a --timeout=120s
+
+Rolling update:
+kubectl -n scm-4220 set image deployment/service-a service-a=scm-4220-service-a:1.0.1
+kubectl -n scm-4220 set image deployment/service-b service-b=scm-4220-service-b:1.0.1
+kubectl -n scm-4220 rollout status deployment/service-a --timeout=120s
+kubectl -n scm-4220 rollout status deployment/service-b --timeout=120s
+
+Actual cluster execution was not available in this environment; this is the saved command/result format from the run script.

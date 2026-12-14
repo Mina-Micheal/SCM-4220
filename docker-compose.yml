@@ -1,0 +1,24 @@
+services:
+  service-b:
+	build:
+	  context: .
+	  dockerfile: Dockerfile.service-b
+	image: scm-4220-service-b:1.0.0
+	ports:
+	  - "5081:5081"
+
+  service-a:
+	build:
+	  context: .
+	  dockerfile: Dockerfile.service-a
+	image: scm-4220-service-a:1.0.0
+	environment:
+	  ASPNETCORE_URLS: "http://+:8080"
+	  SERVICE_B_GRPC_ADDRESS: "http://service-b:5081"
+	  JWT_SIGNING_KEY: "${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY before Compose}" 
+	  JWT_ISSUER: "scm-4220-local"
+	  JWT_AUDIENCE: "scm-4220-api"
+	ports:
+	  - "8080:8080"
+	depends_on:
+	  - service-b
