@@ -25,13 +25,15 @@ public sealed class EnrolmentService
     private readonly InMemoryEnrolmentStore _store;
     private readonly AssignmentConfig _config;
     private readonly CapacityClient _capacity;
+    private readonly WebSocketHub _webSockets;
     private readonly HashSet<string> _courseIds;
 
-    public EnrolmentService(InMemoryEnrolmentStore store, AssignmentConfig config, CapacityClient capacity)
+    public EnrolmentService(InMemoryEnrolmentStore store, AssignmentConfig config, CapacityClient capacity, WebSocketHub webSockets)
     {
         _store = store;
         _config = config;
         _capacity = capacity;
+        _webSockets = webSockets;
         _courseIds = config.Resources.Select(x => x.ResourceId).ToHashSet(StringComparer.Ordinal);
     }
 
@@ -59,6 +61,7 @@ public sealed class EnrolmentService
                 await TryReleaseAsync(enrolment.Id, course, request.Seats);
                 throw;
             }
+            await NotifyAsync(enrolment.Id, course, "Created");
             return EnrolmentResult.Success(enrolment.Copy());
         }
         finally { _gate.Release(); }
@@ -114,6 +117,7 @@ public sealed class EnrolmentService
             enrolment.CourseId = course;
             enrolment.Seats = request.Seats;
             enrolment.UpdatedAt = DateTimeOffset.UtcNow;
+            await NotifyAsync(enrolment.Id, course, "Updated");
             return EnrolmentResult.Success(enrolment.Copy());
         }
         finally { _gate.Release(); }
@@ -134,6 +138,7 @@ public sealed class EnrolmentService
 
             enrolment.Status = EnrolmentStatus.Cancelled;
             enrolment.UpdatedAt = DateTimeOffset.UtcNow;
+            await NotifyAsync(enrolment.Id, enrolment.CourseId, "Cancelled");
             return EnrolmentResult.Success(enrolment.Copy());
         }
         finally { _gate.Release(); }
@@ -155,6 +160,16 @@ public sealed class EnrolmentService
     private async Task TryReleaseAsync(Guid id, string resourceId, int seats)
     {
         try { await _capacity.ReleaseAsync(id.ToString(), resourceId, seats); } catch { }
+    }
+
+    private async Task NotifyAsync(Guid transactionId, string resourceId, string eventType)
+    {
+        try
+        {
+            var reply = await _capacity.GetAsync(resourceId);
+            await _webSockets.NotifyAsync(resourceId, transactionId, eventType, reply.RemainingCapacity);
+        }
+        catch { }
     }
 
     private async Task TryReserveAsync(string transactionId, string resourceId, int seats)

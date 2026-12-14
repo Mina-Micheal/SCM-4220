@@ -1,0 +1,18 @@
+SCM-4220 Phase 4 WebSocket evidence
+Date: 2026-12-14
+
+ACK
+Client sent {"action":"subscribe","resourceId":"4220-R1"}.
+Server returned {"ack":true,"resourceId":"4220-R1"}.
+
+CREATE EVENT
+REST create: team ws-team, course 4220-R1, seats 4.
+Event on the same open WebSocket connection:
+{"transactionId":"53d785a3-985c-4baa-8131-68655e5e9ec0","resourceId":"4220-R1","eventType":"Created","remainingCapacity":4236}
+
+CANCEL EVENT
+REST DELETE of the created enrolment:
+{"transactionId":"53d785a3-985c-4baa-8131-68655e5e9ec0","resourceId":"4220-R1","eventType":"Cancelled","remainingCapacity":4240}
+
+Validation behavior is implemented for bad JSON, missing resourceId, unknown resourceId, and invalid action.
+The console client source is in src/WsClient and stays on the same connection until closed.

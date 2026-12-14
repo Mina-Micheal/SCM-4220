@@ -15,6 +15,7 @@ var assignment = AssignmentConfigLoader.Load(builder);
 builder.Services.AddSingleton(assignment);
 builder.Services.AddSingleton<InMemoryEnrolmentStore>();
 builder.Services.AddSingleton<CapacityClient>();
+builder.Services.AddSingleton<WebSocketHub>();
 builder.Services.AddSingleton<EnrolmentService>();
 builder.Services.AddSingleton<EnrolmentSoapService>();
 builder.Services.AddServiceModelServices();
@@ -42,6 +43,11 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+app.UseWebSockets();
+var knownResources = assignment.Resources.Select(resource => resource.ResourceId).ToHashSet(StringComparer.Ordinal);
+var webSockets = app.Services.GetRequiredService<WebSocketHub>();
+app.Map("/ws", context => webSockets.HandleAsync(context, knownResources));
 
 // Swagger stays on for the assignment demo, including outside Development.
 app.UseServiceModel(options =>
