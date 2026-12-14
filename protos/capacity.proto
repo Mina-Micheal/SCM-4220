@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+option csharp_namespace = "Scm4220.Capacity";
+
+package scm4220.capacity;
+
+service Capacity {
+  rpc GetAvailability (GetAvailabilityRequest) returns (AvailabilityReply);
+  rpc Reserve (ReserveRequest) returns (CapacityReply);
+  rpc Adjust (AdjustRequest) returns (CapacityReply);
+  rpc Release (ReleaseRequest) returns (CapacityReply);
+  rpc Reset (ResetRequest) returns (CapacityReply);
+}
+
+message GetAvailabilityRequest { string resource_id = 1; }
+message ReserveRequest { string transaction_id = 1; string resource_id = 2; int32 seats = 3; }
+message AdjustRequest { string transaction_id = 1; string resource_id = 2; int32 seat_delta = 3; }
+message ReleaseRequest { string transaction_id = 1; string resource_id = 2; int32 seats = 3; }
+message ResetRequest {}
+
+message AvailabilityReply {
+  bool success = 1;
+  string resource_id = 2;
+  int32 remaining_capacity = 3;
+  string message = 4;
+}
+
+message CapacityReply {
+  bool success = 1;
+  string resource_id = 2;
+  int32 remaining_capacity = 3;
+  string message = 4;
+}

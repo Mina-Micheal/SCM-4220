@@ -20,5 +20,13 @@ public sealed class AdminController : ControllerBase
     /// <summary>Drop every enrolment and report the seed values loaded from assignment-config.json.</summary>
     [HttpPost("reset")]
     [ProducesResponseType(typeof(ResetResponse), StatusCodes.Status200OK)]
-    public ActionResult<ResetResponse> Reset() => Ok(_enrolments.Reset());
+    public async Task<ActionResult<ResetResponse>> Reset()
+    {
+        try { return Ok(await _enrolments.ResetAsync()); }
+        catch (InvalidOperationException exception)
+        {
+            return StatusCode(StatusCodes.Status503ServiceUnavailable,
+                new ErrorResponse { Error = exception.Message });
+        }
+    }
 }

@@ -18,9 +18,9 @@ public sealed class EnrolmentsController : ControllerBase
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status409Conflict)]
-    public IActionResult Create([FromBody] CreateEnrolmentRequest request)
+    public async Task<IActionResult> Create([FromBody] CreateEnrolmentRequest request)
     {
-        var result = _enrolments.Create(request);
+        var result = await _enrolments.CreateAsync(request);
         if (result.Kind != EnrolmentErrorKind.None)
             return Map(result);
 
@@ -32,7 +32,7 @@ public sealed class EnrolmentsController : ControllerBase
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
-    public IActionResult GetById(Guid id) => Map(_enrolments.Get(id));
+    public async Task<IActionResult> GetById(Guid id) => Map(await _enrolments.GetAsync(id));
 
     /// <summary>Replace team, course, and seats on an active enrolment.</summary>
     [HttpPut("{id:guid}")]
@@ -40,15 +40,15 @@ public sealed class EnrolmentsController : ControllerBase
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status409Conflict)]
-    public IActionResult Update(Guid id, [FromBody] UpdateEnrolmentRequest request) =>
-        Map(_enrolments.Update(id, request));
+    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateEnrolmentRequest request) =>
+        Map(await _enrolments.UpdateAsync(id, request));
 
     /// <summary>Cancel an enrolment. The record stays and no longer counts as active.</summary>
     [HttpDelete("{id:guid}")]
     [ProducesResponseType(typeof(EnrolmentResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status409Conflict)]
-    public IActionResult Delete(Guid id) => Map(_enrolments.Cancel(id));
+    public async Task<IActionResult> Delete(Guid id) => Map(await _enrolments.CancelAsync(id));
 
     private IActionResult Map(EnrolmentResult result) => result.Kind switch
     {
@@ -56,6 +56,8 @@ public sealed class EnrolmentsController : ControllerBase
         EnrolmentErrorKind.Validation => BadRequest(new ErrorResponse { Error = result.Message! }),
         EnrolmentErrorKind.NotFound => NotFound(new ErrorResponse { Error = result.Message! }),
         EnrolmentErrorKind.Conflict => Conflict(new ErrorResponse { Error = result.Message! }),
+        EnrolmentErrorKind.ServiceUnavailable => StatusCode(StatusCodes.Status503ServiceUnavailable,
+            new ErrorResponse { Error = result.Message! }),
         _ => StatusCode(StatusCodes.Status500InternalServerError)
     };
 }

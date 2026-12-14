@@ -1,0 +1,19 @@
+SCM-4220 Phase 2 evidence
+Date: 2026-12-14
+
+BUILD
+Command: dotnet build SCM-4220.sln
+Result: SUCCESS, 0 warnings, 0 errors.
+
+RUNTIME
+- Started Service B over HTTP/2 on http://localhost:5081 via dotnet exec.
+- Started Service A on http://localhost:5000 via dotnet exec.
+- POST /admin/reset returned 200 and reset both A and B state.
+- POST /api/enrolments with 4220-R1, seats 5 returned 201.
+- PUT changed seats from 5 to 2 and returned 200.
+- DELETE cancelled the enrolment and returned 200.
+- Stopping Service B, POST /api/enrolments returned 503 and no enrolment was retained.
+- A second DELETE of the cancelled enrolment returned 409 and state stayed cancelled.
+
+AUTOMATED TEST HOST
+The existing xUnit suite is still blocked by Windows Application Control 0x800711C7 in this environment. This log records real manual integration results only and does not claim a pass count.

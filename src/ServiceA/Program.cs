@@ -10,6 +10,7 @@ var assignment = AssignmentConfigLoader.Load(builder);
 
 builder.Services.AddSingleton(assignment);
 builder.Services.AddSingleton<InMemoryEnrolmentStore>();
+builder.Services.AddSingleton<CapacityClient>();
 builder.Services.AddSingleton<EnrolmentService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
