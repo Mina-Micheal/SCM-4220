@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.14.12504.191 insiders
+VisualStudioVersion = 18.14.12504.191
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceB", "src\ServiceB\ServiceB.csproj", "{E0710202-7933-41D2-B22E-50A8BE6E3324}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ServiceA.Tests", "tests\ServiceA.Tests\ServiceA.Tests.csproj", "{B9A6B9D2-6F1D-4E6A-9E1F-42207B52A100}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoapClient", "src\SoapClient\SoapClient.csproj", "{33356F8C-9E56-47E5-877A-035DB2379F92}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +59,18 @@ Global
 		{B9A6B9D2-6F1D-4E6A-9E1F-42207B52A100}.Release|x64.Build.0 = Release|Any CPU
 		{B9A6B9D2-6F1D-4E6A-9E1F-42207B52A100}.Release|x86.ActiveCfg = Release|Any CPU
 		{B9A6B9D2-6F1D-4E6A-9E1F-42207B52A100}.Release|x86.Build.0 = Release|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Debug|x64.Build.0 = Debug|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Debug|x86.Build.0 = Debug|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Release|x64.ActiveCfg = Release|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Release|x64.Build.0 = Release|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Release|x86.ActiveCfg = Release|Any CPU
+		{33356F8C-9E56-47E5-877A-035DB2379F92}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -64,5 +78,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{96196F20-7712-45A3-B3AB-7F29FD23975B} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{E0710202-7933-41D2-B22E-50A8BE6E3324} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{33356F8C-9E56-47E5-877A-035DB2379F92} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

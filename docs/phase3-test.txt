@@ -1,0 +1,27 @@
+SCM-4220 Phase 3 SOAP evidence
+Date: 2026-12-14
+
+BUILD
+Command: dotnet build SCM-4220.sln
+Result: SUCCESS (CoreWCF SOAP and SoapClient compile).
+
+VALID SOAP RESPONSE
+REST create: team soap-team, course 4220-R1, seats 3 -> 201.
+SOAP endpoint: POST http://localhost:5000/soap/enrolments.svc
+Operation: GetAvailability(4220-R1)
+HTTP: 200
+<ResourceId>4220-R1</ResourceId>
+<RemainingCapacity>4237</RemainingCapacity>
+This reflects 4240 initial - 3 REST seats.
+
+SOAP FAULT
+Operation: GetAvailability(NO-SUCH-RESOURCE)
+HTTP: 500
+<faultcode>s:Client</faultcode>
+<faultstring>Unknown resourceId 'NO-SUCH-RESOURCE'.</faultstring>
+
+Files
+- scripts/soap-valid-request.xml
+- scripts/soap-invalid-request.xml
+- scripts/soap-demo.ps1
+- src/SoapClient (console client)

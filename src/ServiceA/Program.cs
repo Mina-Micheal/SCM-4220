@@ -1,8 +1,12 @@
 using System.Reflection;
+using CoreWCF;
+using CoreWCF.Channels;
+using CoreWCF.Configuration;
 using ServiceA.Configuration;
 using ServiceA.Services;
 using ServiceA.Storage;
 using ServiceA.Swagger;
+using ServiceA.Soap;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +16,8 @@ builder.Services.AddSingleton(assignment);
 builder.Services.AddSingleton<InMemoryEnrolmentStore>();
 builder.Services.AddSingleton<CapacityClient>();
 builder.Services.AddSingleton<EnrolmentService>();
+builder.Services.AddSingleton<EnrolmentSoapService>();
+builder.Services.AddServiceModelServices();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -38,6 +44,14 @@ builder.Services.AddSwaggerGen(options =>
 var app = builder.Build();
 
 // Swagger stays on for the assignment demo, including outside Development.
+app.UseServiceModel(options =>
+{
+    options.AddService<EnrolmentSoapService>();
+    options.AddServiceEndpoint<EnrolmentSoapService, IEnrolmentSoap>(
+        new BasicHttpBinding(BasicHttpSecurityMode.None),
+        "/soap/enrolments.svc");
+});
+
 app.UseSwagger();
 app.UseSwaggerUI(options =>
 {

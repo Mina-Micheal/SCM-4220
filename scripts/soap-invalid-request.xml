@@ -1,0 +1,7 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Body>
+	<GetAvailability xmlns="http://scm4220.training/soap">
+	  <resourceId>NO-SUCH-RESOURCE</resourceId>
+	</GetAvailability>
+  </s:Body>
+</s:Envelope>

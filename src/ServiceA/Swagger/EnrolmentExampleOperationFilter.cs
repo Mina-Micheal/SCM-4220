@@ -81,15 +81,15 @@ public sealed class EnrolmentExampleOperationFilter : IOperationFilter
 
     private static void SetResponse(OpenApiOperation operation, string statusCode, string json)
     {
-        if (!operation.Responses.TryGetValue(statusCode, out var response) || response is null)
+        if (operation.Responses is null || !operation.Responses.ContainsKey(statusCode))
             return;
 
-        if (response.Content is not null &&
-            response.Content.TryGetValue("application/json", out var media) &&
-            media is not null)
-        {
+        var response = operation.Responses[statusCode];
+        if (response is null || response.Content is null)
+            return;
+
+        if (response.Content.TryGetValue("application/json", out var media) && media is not null)
             SetExample(media, json);
-        }
     }
 
     private static void SetExample(IOpenApiMediaType media, string json)
