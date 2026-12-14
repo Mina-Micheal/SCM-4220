@@ -98,6 +98,8 @@ app.Map("/ws", context =>
 });
 
 // Swagger stays on for the assignment demo, including outside Development.
+if (!app.Environment.IsEnvironment("Testing") )
+{
 app.UseServiceModel(options =>
 {
     options.AddService<EnrolmentSoapService>();
@@ -105,6 +107,7 @@ app.UseServiceModel(options =>
         new BasicHttpBinding(BasicHttpSecurityMode.None),
         "/soap/enrolments.svc");
 });
+}
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>

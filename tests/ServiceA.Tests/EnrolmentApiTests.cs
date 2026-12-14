@@ -19,6 +19,7 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
 
     public EnrolmentApiTests(WebApplicationFactory<Program> factory)
     {
+        Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Testing");
         Environment.SetEnvironmentVariable("JWT_SIGNING_KEY", "SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS");
         Environment.SetEnvironmentVariable("JWT_ISSUER", "scm-4220-local");
         Environment.SetEnvironmentVariable("JWT_AUDIENCE", "scm-4220-api");
@@ -49,6 +50,7 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+
 
     [Fact]
     public async Task Create_Returns201_AndGetReturnsTheSameEnrolment()
@@ -348,6 +350,52 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
         await File.WriteAllTextAsync(Path.Combine(docs, "openapi.json"), pretty + Environment.NewLine);
     }
 
+    [Fact]
+    public async Task Jwt_MissingInvalidExpiredWrongAudienceAndUserRoleReturn401Or403()
+    {
+        _client.DefaultRequestHeaders.Authorization = null;
+        var missing = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
+        Assert.Equal(HttpStatusCode.Unauthorized, missing.StatusCode);
+
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", "garbage");
+        var invalid = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
+        Assert.Equal(HttpStatusCode.Unauthorized, invalid.StatusCode);
+
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateToken("user", "scm-4220-api", -3600));
+        var expired = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
+        Assert.Equal(HttpStatusCode.Unauthorized, expired.StatusCode);
+
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateToken("user", "wrong-audience", 3600));
+        var wrongAudience = await _client.GetAsync("/api/enrolments/00000000-0000-0000-0000-000000000001");
+        Assert.Equal(HttpStatusCode.Unauthorized, wrongAudience.StatusCode);
+
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateToken("user", "scm-4220-api", 3600));
+        var forbidden = await _client.PutAsJsonAsync("/api/enrolments/00000000-0000-0000-0000-000000000001", new { teamId = "team", courseId = "4220-R1", seats = 1 });
+        Assert.Equal(HttpStatusCode.Forbidden, forbidden.StatusCode);
+
+        _client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", CreateAdminToken());
+    }
+
+    private static string CreateToken(string role, string audience, int lifetimeSeconds)
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var header = Base64Url(JsonSerializer.SerializeToUtf8Bytes(new { alg = "HS256", typ = "JWT" }));
+        var claims = new Dictionary<string, object>
+        {
+            ["sub"] = "test",
+            ["role"] = role,
+            ["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] = role,
+            ["iss"] = "scm-4220-local",
+            ["aud"] = audience,
+            ["exp"] = now + lifetimeSeconds,
+            ["iat"] = now
+        };
+        var payload = Base64Url(JsonSerializer.SerializeToUtf8Bytes(claims));
+        var unsigned = $"{header}.{payload}";
+        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes("SCM4220-LOCAL-TEST-KEY-AT-LEAST-32-CHARS"));
+        return $"{unsigned}.{Base64Url(hmac.ComputeHash(Encoding.UTF8.GetBytes(unsigned)))}";
+    }
+
     private async Task<SeedDto> ResetAsync()
     {
         var response = await _client.PostAsync("/admin/reset", content: null);
@@ -395,7 +443,7 @@ public class EnrolmentApiTests : IClassFixture<WebApplicationFactory<Program>>
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "SCM-4220.slnx")))
+            if (File.Exists(Path.Combine(dir.FullName, "SCM-4220.sln")))
                 return dir.FullName;
 
             dir = dir.Parent;

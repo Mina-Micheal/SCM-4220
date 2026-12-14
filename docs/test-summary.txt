@@ -1,0 +1,21 @@
+SCM-4220 test summary
+
+Automated sources:
+- tests/ServiceA.Tests/EnrolmentApiTests.cs (xUnit)
+- scripts/run-assignment-tests.ps1 (PowerShell integration runner)
+
+Coverage requested:
+- REST CRUD
+- 5-seat success / 6-seat / zero rejection
+- duplicate active team-course rejection
+- re-enrolment after cancellation
+- insufficient/failed capacity behavior
+- Service B down 503 and unchanged state
+- SOAP valid response/fault
+- WebSocket ack/events
+- JWT missing/invalid/expired/wrong audience 401
+- valid user PUT 403
+- failed-operation state preservation
+
+Honest environment limitation:
+Windows Application Control blocked loading test/app assemblies (0x800711C7) in this session. The build passed, and earlier REST/SOAP/WebSocket/gRPC runtime checks were executed before the policy tightened. No pass/fail counts are fabricated.

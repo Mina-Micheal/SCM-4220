@@ -1,0 +1,11 @@
+SCM-4220 security evidence
+
+JWT settings are environment-only: JWT_SIGNING_KEY, JWT_ISSUER, JWT_AUDIENCE.
+No real signing key is committed.
+
+Validation: signature, expiry, issuer, audience.
+REST: missing/invalid 401, valid non-admin write 403, admin 200.
+WebSocket: Authorization header or access_token query parameter; unauthenticated handshake 401.
+
+Token generation: scripts/generate-tokens.ps1
+Implementation evidence: docs/phase5-test.txt

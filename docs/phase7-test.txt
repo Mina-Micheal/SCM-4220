@@ -1,0 +1,15 @@
+SCM-4220 Phase 7 final test evidence
+Date: 2026-12-14
+
+BUILD
+Command: dotnet build SCM-4220.sln
+Result: SUCCESS, 0 errors.
+Warnings: existing NuGet vulnerability advisories are reported for Microsoft.Bcl.Cryptography 10.0.2 and Microsoft.AspNetCore.WebUtilities 2.3.10.
+
+TEST RUN
+Command: dotnet test SCM-4220.sln --no-build --logger "console;verbosity=normal"
+Result: BLOCKED by Windows Application Control.
+Error: 0x800711C7 while loading tests/ServiceA.Tests/bin/Debug/net10.0/ServiceA.dll.
+No pass/fail count is claimed. The test assembly was compiled and discovered, but this environment prevented the test host from loading the referenced ServiceA assembly.
+
+The executable scripts and xUnit cases remain in the repository for execution on an approved machine/session.

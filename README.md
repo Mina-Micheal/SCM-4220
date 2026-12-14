@@ -1,101 +1,121 @@
-# SCM-4220 — Training: Enrolment / Seat capacity
+# SCM-4220 — Training Enrolment / Seat Capacity
 
-Assignment **4220**. Service A handles enrolments (transactions). Service B will own seat capacity (phase 2).
+Assignment **4220**. This repository contains Service A (REST/SOAP/WebSocket) and Service B (gRPC).
 
-| Course | Initial capacity |
-| --- | --- |
-| 4220-R1 | 4240 |
-| 4220-R2 | 4245 |
-| 4220-R3 | 4250 |
+## Assignment data
 
-Business rules (the seat limit is **not** hard-coded; it is read from `src/ServiceA/assignment-config.json`):
+- Project: Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)
+- Courses: `4220-R1` 4240 seats, `4220-R2` 4245 seats, `4220-R3` 4250 seats
+- Maximum seats per enrolment: 5
+- Namespace: `scm-4220`
+- Images: `scm-4220-service-a:1.0.0`, `scm-4220-service-b:1.0.0`
 
-1. A team may have only one **active** enrolment per course. A cancelled enrolment does not count.
-2. An enrolment has at most **5** seats (`maxSeatsPerEnrolment`). Seats must be at least 1.
+Runtime seed and limits are loaded from `src/ServiceA/assignment-config.json`. Change `maxSeatsPerEnrolment` or initial capacities there, then restart/rebuild.
 
-Phase 1 enforces both rules on create and update. The large seat pool (4240 / 4245 / 4250) is stored as seed data. Service B will check it over gRPC in phase 2.
+## Interfaces
 
-## What works in phase 1
+- Service A REST: `POST/GET/PUT/DELETE /api/enrolments`, `POST /admin/reset`
+- Service A SOAP 1.1: `/soap/enrolments.svc`, WSDL through `?wsdl`
+- Service A WebSocket: `/ws`
+- Service B gRPC: `/protos/capacity.proto`, HTTP/2 h2c, port 5081
+- One active enrolment per team and course; cancelled enrolments do not count.
+- A maximum of 5 seats per enrolment.
+- Service A never changes capacity directly; every read/change uses Service B.
 
-- Service A REST: `POST /api/enrolments`, `GET /api/enrolments/{id}`, `PUT /api/enrolments/{id}`, `DELETE /api/enrolments/{id}`.
-- `DELETE` **cancels** the enrolment (`status: Cancelled`). The row stays so it can be read, and the team can enrol on that course again.
-- `POST /admin/reset` clears enrolments and returns the seed loaded at startup. It is open until phase 5, when it becomes admin-only.
-- Swagger UI and `docs/openapi.json` (request and response examples).
-- Service B is a placeholder process so the solution layout builds. It does not take gRPC calls yet.
+## Requirements
 
-Status codes:
+- .NET 10 SDK / ASP.NET Core 10
+- Swashbuckle 11.0.1
+- gRPC 2.85.0 / Google.Protobuf 3.37.0 / Grpc.Tools 2.86.0
+- CoreWCF Http/Primitives 1.9.2
+- JWT Bearer 10.0.15
+- xUnit 2.9.3 / Mvc.Testing 10.0.15
+- Docker/Compose, kind, kubectl, and Jenkins only when deploying.
 
-| Situation | Code |
-| --- | --- |
-| Created | 201 |
-| Read, update, or cancel succeeded | 200 |
-| Missing field, unknown course, seats outside 1..max, bad JSON | 400 |
-| Unknown enrolment id | 404 |
-| Second active enrolment for the same team and course, or cancelling/updating when that is not allowed | 409 |
-
-A rejected create or update does not write anything.
-
-## Layout
-
-```
-src/ServiceA     REST API
-src/ServiceB     placeholder (gRPC in phase 2)
-protos           empty until phase 2
-tests            xUnit integration tests
-k8s              empty until phase 6
-docs             exported OpenAPI
-scripts          empty until phase 5
-```
-
-## Dependencies
-
-- Target framework: **.NET 10** (latest LTS). Built with the .NET 11 SDK, which can compile `net10.0`. Shared framework used by the machine: ASP.NET Core 10.0.15.
-- Swashbuckle.AspNetCore 11.0.1
-- xUnit 2.9.3, Microsoft.NET.Test.Sdk 17.14.1, Microsoft.AspNetCore.Mvc.Testing 10.0.15
-
-No application source was copied from elsewhere. `.gitignore` was generated with `dotnet new gitignore`.
-
-## Run
+## Local setup
 
 ```powershell
-dotnet test SCM-4220.slnx
+dotnet restore SCM-4220.sln
+dotnet build SCM-4220.sln
+```
+
+Set JWT environment variables, then start the services:
+
+```powershell
+$env:JWT_SIGNING_KEY="at-least-32-local-demo-characters"
+$env:JWT_ISSUER="scm-4220-local"
+$env:JWT_AUDIENCE="scm-4220-api"
+dotnet run --project src/ServiceB
 dotnet run --project src/ServiceA
 ```
 
-Swagger: <http://localhost:5080/swagger>
+Local addresses use launch settings: A <http://localhost:5080>, B <http://localhost:5081>. Running `dotnet exec` without launch settings uses A <http://localhost:5000>.
 
-Service B placeholder (optional, not called by Service A yet):
-
-```powershell
-dotnet run --project src/ServiceB
-```
-
-It listens on <http://localhost:5081>.
-
-Create an enrolment (no auth in phase 1):
+Generate tokens:
 
 ```powershell
-curl.exe -X POST http://localhost:5080/api/enrolments -H "Content-Type: application/json" -d "{\"teamId\":\"team-1\",\"courseId\":\"4220-R1\",\"seats\":2}"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-tokens.ps1 -SigningKey $env:JWT_SIGNING_KEY
 ```
 
-Reset:
+Use `USER_TOKEN` for POST/GET. Use `ADMIN_TOKEN` for PUT/DELETE/reset. HTTP 401 means missing/invalid/expired/wrong audience; 403 means valid non-admin role.
+
+## REST example
 
 ```powershell
-curl.exe -X POST http://localhost:5080/admin/reset
+curl.exe -X POST http://localhost:5080/api/enrolments -H "Authorization: Bearer <user-token>" -H "Content-Type: application/json" -d '{"teamId":"team-1","courseId":"4220-R1","seats":2}'
 ```
 
-## Changing the seat limit for the demo
+## SOAP
 
-Edit `maxSeatsPerEnrolment` in `src/ServiceA/assignment-config.json`, then run:
+Endpoint: `http://localhost:5080/soap/enrolments.svc`
 
 ```powershell
-dotnet test SCM-4220.slnx --filter SeatLimit_FollowsAssignmentConfig
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/soap-demo.ps1
+dotnet run --project src/SoapClient -- http://localhost:5080/soap/enrolments.svc 4220-R1
 ```
 
-That test reads the limit from the running API (which loaded the file). It accepts `max` seats and rejects `max + 1`.
+## WebSocket
 
-`Reset_ClearsEnrolments_AndEchoesAssignmentConfig` checks that the file on disk still matches the assignment brief (4220, limit 5, capacities 4240 / 4245 / 4250). Change it back before running the full suite.
+```powershell
+dotnet run --project src/WsClient -- ws://localhost:5080/ws 4220-R1
+```
 
-## Later phases
+Send `{"action":"subscribe","resourceId":"4220-R1"}`. It returns an ack and later create/update/cancel events.
 
-SOAP, WebSocket, gRPC capacity, JWT, Docker, and Kubernetes are not in this commit.
+WebSocket authentication accepts `Authorization: Bearer <token>` or `?access_token=<token>`.
+
+## Tests
+
+```powershell
+dotnet test SCM-4220.sln
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-assignment-tests.ps1
+```
+
+The runner covers REST/JWT/business boundaries, but both services must be running first. xUnit coverage includes REST CRUD, boundaries, duplicate active enrolment, cancellation/re-enrolment, JWT 401/403, and state preservation.
+
+## Docker and kind
+
+```powershell
+$env:JWT_SIGNING_KEY="at-least-32-local-compose-characters"
+docker compose up --build -d
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/kind-deploy.ps1 -ImageTag 1.0.0
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/pod-and-rollout-demo.ps1
+```
+
+Kubernetes instructions: create/load/apply/port-forward as described in `docs/deployment.txt`.
+
+## Limit-change demo
+
+Edit `maxSeatsPerEnrolment` in `src/ServiceA/assignment-config.json`, restart both services, reset, and rerun `scripts/run-assignment-tests.ps1`.
+
+## Evidence
+
+- `docs/openapi.json`
+- `docs/api.txt` and `docs/security.txt`
+- `docs/phase1-test.txt` through `docs/phase5-test.txt`
+- `docs/phase2-test.txt`, `docs/phase3-test.txt`, `docs/phase4-test.txt`
+- `docs/deployment.txt`, `docs/pipeline-execution.txt`, `docs/pod-and-rollout.txt`
+
+## External code
+
+No third-party application source was copied. Packages are official .NET/NuGet dependencies listed above.

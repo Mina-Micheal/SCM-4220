@@ -1,0 +1,16 @@
+SCM-4220 API evidence
+
+REST CRUD and rule boundaries are implemented in src/ServiceA/Controllers and EnrolmentService.
+
+Verified manually in earlier phases:
+- POST 201 with 5 seats
+- PUT 200 with changed seats
+- DELETE 200 cancellation
+- Second active enrolment 409
+- 6 seats 400
+- 0 seats 400
+- Missing/invalid gRPC 503/400/409
+- Reset 200 and seed echo
+
+SOAP valid response and fault evidence: docs/phase3-test.txt
+WebSocket ack/event evidence: docs/phase4-test.txt
