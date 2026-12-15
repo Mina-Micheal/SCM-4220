@@ -33,7 +33,7 @@ pipeline {
 					if (params.TEST_MODE == 'docker') {
 						powershell '''
 							$ErrorActionPreference = 'Continue'
-							& '.\scripts\run-tests.ps1'
+							& './scripts/run-tests.ps1'
 							$scriptSucceeded = $?
 							$exitCode = $LASTEXITCODE
 							if (-not $scriptSucceeded) { throw 'Docker test runner failed.' }
@@ -69,7 +69,7 @@ pipeline {
 			steps {
 				powershell '''
 					$ErrorActionPreference = 'Continue'
-					& '.\scripts\kind-deploy.ps1' -ImageTag 1.0.0
+					& './scripts/kind-deploy.ps1' -ImageTag 1.0.0
 					$scriptSucceeded = $?
 					$exitCode = $LASTEXITCODE
 					if (-not $scriptSucceeded) { throw 'kind-deploy.ps1 failed.' }
