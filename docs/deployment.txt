@@ -1,22 +1,130 @@
-SCM-4220 deployment evidence
-
-Images
-- scm-4220-service-a:1.0.0
-- scm-4220-service-b:1.0.0
-
-Namespace: scm-4220
-Replicas: 1 per service
-Kubernetes addresses
-- http://service-a:8080
-- http://service-b:5081 (gRPC HTTP/2 h2c)
-
-Kind commands
-kind create cluster --name scm-4220
-kind load docker-image scm-4220-service-a:1.0.0 --name scm-4220
-kind load docker-image scm-4220-service-b:1.0.0 --name scm-4220
-kubectl apply -f k8s/namespace.yaml
-kubectl apply -f k8s/service-a.yaml
-kubectl apply -f k8s/service-b.yaml
-kubectl -n scm-4220 port-forward service/service-a 8080:8080
-
-A runtime Docker/kind pass was not executable because Docker/kind availability was not confirmed in this session. No pass is claimed.
+﻿SCM-4220 kind deployment: 2026-12-15T18:09:23.1957353+02:00
+scm-4220
+kind cluster scm-4220 already exists; skipping cluster creation.
+#0 building with "desktop-linux" instance using docker driver
+#1 [internal] load build definition from Dockerfile.service-a
+#1 transferring dockerfile: 449B 0.0s done
+#1 DONE 0.0s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 ...
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.2s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.5s
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde 0.1s done
+#6 DONE 0.1s
+#7 [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
+#7 DONE 0.1s
+#5 [internal] load build context
+#5 transferring context: 470.59kB 0.2s done
+#5 DONE 0.3s
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+#9 [build 3/5] COPY . .
+#9 DONE 2.3s
+#10 [build 4/5] RUN dotnet restore src/ServiceA/ServiceA.csproj
+#10 3.057   Determining projects to restore...
+#10 34.04 /src/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+#10 34.30   Restored /src/src/ServiceA/ServiceA.csproj (in 30.38 sec).
+#10 DONE 34.4s
+#11 [build 5/5] RUN dotnet publish src/ServiceA/ServiceA.csproj -c Release -o /out/publish --no-restore
+#11 2.027 /src/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+#11 9.706   ServiceA -> /src/src/ServiceA/bin/Release/net10.0/ServiceA.dll
+#11 9.886   ServiceA -> /out/publish/
+#11 DONE 10.1s
+#12 [final 2/3] WORKDIR /app
+#12 CACHED
+#13 [final 3/3] COPY --from=build /out/publish .
+#13 CACHED
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:582257a860468fb06f3ab5074183c0fe23f1195a829d7284e5b944f4b610127f done
+#14 exporting config sha256:04909428049dc3f6c09dbda9f0d6c471b2d1f67c9cbd03e9c90e6a72244432bb done
+#14 exporting attestation manifest sha256:5a233ef8233d4059f270bce507b3b34da564af8c54c8366c769d5c8b5455cb46
+#14 exporting attestation manifest sha256:5a233ef8233d4059f270bce507b3b34da564af8c54c8366c769d5c8b5455cb46 0.0s done
+#14 exporting manifest list sha256:00d99910bd6e3448ad2b9b6efbb6a3d5517b1db6f77cbde9d0213ddd761f788a 0.0s done
+#14 naming to docker.io/library/scm-4220-service-a:1.0.0 done
+#14 unpacking to docker.io/library/scm-4220-service-a:1.0.0 0.0s done
+#14 DONE 0.2s
+#0 building with "desktop-linux" instance using docker driver
+#1 [internal] load build definition from Dockerfile.service-b
+#1 transferring dockerfile: 449B 0.0s done
+#1 DONE 0.0s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.1s
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.4s
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
+#6 DONE 0.1s
+#7 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde
+#7 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde 0.1s done
+#7 DONE 0.1s
+#5 [internal] load build context
+#5 transferring context: 165.99kB 0.2s done
+#5 DONE 0.2s
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+#9 [build 3/5] COPY . .
+#9 DONE 1.1s
+#10 [build 4/5] RUN dotnet restore src/ServiceB/ServiceB.csproj
+#10 1.705   Determining projects to restore...
+#10 19.69   Restored /src/src/ServiceB/ServiceB.csproj (in 17.41 sec).
+#10 DONE 19.8s
+#11 [build 5/5] RUN dotnet publish src/ServiceB/ServiceB.csproj -c Release -o /out/publish --no-restore
+#11 8.053   ServiceB -> /src/src/ServiceB/bin/Release/net10.0/ServiceB.dll
+#11 8.164   ServiceB -> /out/publish/
+#11 DONE 8.3s
+#12 [final 2/3] WORKDIR /app
+#12 CACHED
+#13 [final 3/3] COPY --from=build /out/publish .
+#13 CACHED
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:9213d0901d2521a8b9f9f9b85870c45231c425671131f3a778f7760e632276e5 done
+#14 exporting config sha256:571a4d3554b281328abb58f765be2ed7857731c82d4577a5509b5da982e0a4fc done
+#14 exporting attestation manifest sha256:0700934f9f25626bd596136a4cf7047ecb39c641e3c96cf32b6c1457f8e811b5 0.1s done
+#14 exporting manifest list sha256:87c3b5d2f3c4bacbe771d97974861fc68ee2a5b2627f09dbca37198a1789448b
+#14 exporting manifest list sha256:87c3b5d2f3c4bacbe771d97974861fc68ee2a5b2627f09dbca37198a1789448b 0.0s done
+#14 naming to docker.io/library/scm-4220-service-b:1.0.0 done
+#14 unpacking to docker.io/library/scm-4220-service-b:1.0.0 0.0s done
+#14 DONE 0.2s
+Image: "scm-4220-service-a:1.0.0" with ID "sha256:00d99910bd6e3448ad2b9b6efbb6a3d5517b1db6f77cbde9d0213ddd761f788a" not yet present on node "scm-4220-control-plane", loading...
+Image: "scm-4220-service-b:1.0.0" with ID "sha256:87c3b5d2f3c4bacbe771d97974861fc68ee2a5b2627f09dbca37198a1789448b" not yet present on node "scm-4220-control-plane", loading...
+namespace/scm-4220 unchanged
+Secret manifest generated; key material withheld from deployment logs.
+secret/scm-4220-jwt configured
+deployment.apps/service-a configured
+service/service-a unchanged
+deployment.apps/service-b configured
+service/service-b unchanged
+Waiting for deployment "service-a" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "service-a" rollout to finish: 1 old replicas are pending termination...
+deployment "service-a" successfully rolled out
+deployment "service-b" successfully rolled out
+NAME                             READY   STATUS        RESTARTS   AGE
+pod/service-a-5d5b4dc9d4-hbwrh   1/1     Running       0          1s
+pod/service-a-697bb895b9-bcd4k   1/1     Terminating   0          3m24s
+pod/service-b-6946f86989-txzp9   1/1     Running       0          1s
+pod/service-b-975c8854-mztfb     1/1     Terminating   0          3m24s
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/service-a   ClusterIP   10.96.12.43     <none>        8080/TCP   25m
+service/service-b   ClusterIP   10.96.230.152   <none>        5081/TCP   25m
+> kubectl get pods -n scm-4220
+NAME                         READY   STATUS      RESTARTS   AGE
+service-a-5d5b4dc9d4-hbwrh   1/1     Running     0          2s
+service-a-697bb895b9-bcd4k   0/1     Completed   0          3m25s
+service-b-6946f86989-txzp9   1/1     Running     0          2s
+service-b-975c8854-mztfb     0/1     Completed   0          3m25s

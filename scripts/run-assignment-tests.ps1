@@ -1,16 +1,21 @@
 param([switch]$SkipUnitTests)
 $ErrorActionPreference = 'Stop'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+Set-Location $repoRoot
+$logPath = Join-Path $repoRoot 'docs\assignment-test-run.txt'
+. (Join-Path $PSScriptRoot 'NativeCommand.ps1')
+[System.IO.File]::WriteAllText($logPath, '', [System.Text.UTF8Encoding]::new($false))
+Write-NativeLog -Message "Assignment tests and REST demo: $(Get-Date -Format o)" -LogPath $logPath
 
 if (-not $SkipUnitTests) {
-	dotnet test SCM-4220.sln --logger 'console;verbosity=normal'
-	if ($LASTEXITCODE -ne 0) { throw 'Unit/integration tests failed.' }
+	Invoke-NativeCommand -FilePath 'dotnet' -ArgumentList @('test', 'SCM-4220.sln', '--logger', 'console;verbosity=normal') -FailureMessage 'Unit/integration tests failed.' -LogPath $logPath | Out-Null
 }
 
 $env:JWT_SIGNING_KEY = 'SCM4220-SCRIPT-DEMO-KEY-AT-LEAST-32-CHARS'
 $env:JWT_ISSUER = 'scm-4220-local'
 $env:JWT_AUDIENCE = 'scm-4220-api'
 
-$tokenOutput = powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-tokens.ps1 -SigningKey $env:JWT_SIGNING_KEY
+$tokenOutput = & (Join-Path $PSScriptRoot 'generate-tokens.ps1') -SigningKey $env:JWT_SIGNING_KEY
 $adminToken = ($tokenOutput | Where-Object { $_ -like 'ADMIN_TOKEN=*' }) -replace '^ADMIN_TOKEN=', ''
 $userToken = ($tokenOutput | Where-Object { $_ -like 'USER_TOKEN=*' }) -replace '^USER_TOKEN=', ''
 

@@ -84,27 +84,45 @@ Send `{"action":"subscribe","resourceId":"4220-R1"}`. It returns an ack and late
 
 WebSocket authentication accepts `Authorization: Bearer <token>` or `?access_token=<token>`.
 
-## Tests
+## Tests and CI pipeline
 
 ```powershell
-dotnet test SCM-4220.sln
+# Recommended on Windows machines with Smart App Control / Application Control
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-tests.ps1
+
+# Full build, Docker tests, image build, kind load and deploy (Docker tests by default)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/pipeline.ps1
+
+# Optional host test mode for machines without Application Control
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/pipeline.ps1 -TestMode host
 ```
 
-`run-tests.ps1` copies the repository to a temporary directory, excluding `.vs`, `.git`, `bin`, and `obj`, then runs the full solution test suite inside `mcr.microsoft.com/dotnet/sdk:10.0`. It writes the actual console output to `docs/test-results.txt` and removes the temporary copy afterward. Docker Desktop (or another Docker daemon) must be running. This avoids Windows Application Control restrictions on locally built test DLLs.
+`run-tests.ps1` copies the repository to a temporary directory, excluding `.vs`, `.git`, `bin`, and `obj`, then runs the full solution test suite inside `mcr.microsoft.com/dotnet/sdk:10.0`. Windows Smart App Control can block the host from loading built test DLLs (`FileLoadException`, `0x800711C7`), even when the tests themselves are valid. The pipeline therefore runs this Docker test path by default; use `-TestMode host` only on machines where host execution is allowed. Docker Desktop (or another Docker daemon) must be running for Docker mode. The test runner writes actual test output to `docs/test-results.txt`; the complete full-pipeline transcript is saved to `docs/pipeline-log.txt`. A test or Docker failure stops the pipeline before image build, kind load, and Kubernetes deployment.
+
+The Jenkinsfile provides the same `TEST_MODE` choice (`docker` by default, or `host`) and reuses `scripts/run-tests.ps1` in Docker mode. Jenkins agents using docker test mode need Docker and PowerShell 7 (`pwsh`) installed, in addition to the .NET SDK, kind and kubectl used by later stages.
 
 The tests start an in-process Service B gRPC server using a dynamically assigned loopback port; they do not depend on sleeps, an external network, or a separately running service. SOAP tests start a local CoreWCF HTTP endpoint. Test outcomes cover CRUD/rules, insufficient capacity with unchanged state, injected gRPC Unavailable failures for POST/PUT/DELETE, gRPC reserve/adjust/release and duplicate release, SOAP response/fault, WebSocket validation/events, and JWT 401/403.
 
-## Docker and kind
+## Docker Compose live demo and kind
+
+For the live demo, use PowerShell from the repository root. Prerequisites: Docker with Compose, PowerShell, and the .NET 10 SDK (to build and run `WsClient`). Set the same JWT signing key used when starting the Compose stack; it must be at least 32 characters. Do not put the key in the script or evidence file.
 
 ```powershell
-$env:JWT_SIGNING_KEY="at-least-32-local-compose-characters"
+$env:JWT_SIGNING_KEY = '<your-local-key-of-at-least-32-characters>'
 docker compose up --build -d
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/demo.ps1
+```
+
+The script targets Service A at `http://localhost:18080`, generates role tokens using `scripts/generate-tokens.ps1`, and saves the labelled live REST/SOAP/WebSocket/gRPC-outage transcript to `docs/demo-evidence.txt`. It stops `service-b` for the availability-failure demonstration and starts it again; allow the script to finish cleanup if interrupted. The WebSocket console client reads its bearer token from `WS_ACCESS_TOKEN`, which the demo supplies only to that process. Ensure the running Compose stack was started with the same `JWT_SIGNING_KEY`.
+
+For Kubernetes deployment (supported by Windows PowerShell 5.1 and PowerShell 7):
+
+```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/kind-deploy.ps1 -ImageTag 1.0.0
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/pod-and-rollout-demo.ps1
 ```
 
-Kubernetes instructions: create/load/apply/port-forward as described in `docs/deployment.txt`.
+The scripts check native tool exit codes, log output to the console and `docs/deployment.txt` / `docs/pod-and-rollout.txt`, and skip cluster creation when kind already lists `scm-4220`. Kubernetes instructions: create/load/apply as described in `docs/deployment.txt`.
 
 ## Limit-change demo
 
@@ -116,8 +134,9 @@ Edit `maxSeatsPerEnrolment` in `src/ServiceA/assignment-config.json`, restart bo
 - `docs/api.txt` and `docs/security.txt`
 - `docs/phase1-test.txt` through `docs/phase5-test.txt`
 - `docs/phase2-test.txt`, `docs/phase3-test.txt`, `docs/phase4-test.txt`
-- `docs/deployment.txt`, `docs/pipeline-execution.txt`, `docs/pod-and-rollout.txt`
+- `docs/deployment.txt`, `docs/pipeline-log.txt`, `docs/pod-and-rollout.txt`
 - `docs/test-results.txt` (generated by `scripts/run-tests.ps1`)
+- `docs/demo-evidence.txt` (generated by `scripts/demo.ps1` against the running Compose stack)
 
 ## External code
 

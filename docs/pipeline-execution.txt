@@ -1,12 +1,253 @@
-SCM-4220 example pipeline execution
-
-1. Checkout: repository root
-2. dotnet build SCM-4220.sln
-3. dotnet test SCM-4220.sln --no-build
-4. Stop immediately if test exit code is non-zero.
-5. Build scm-4220-service-a:1.0.0 only after tests pass.
-6. Build scm-4220-service-b:1.0.0 only after tests pass.
-7. Load both images into kind scm-4220.
-8. Apply namespace and deployments/services.
-
-This environment did not execute the pipeline end to end because the Windows test host is blocked and Docker/kind availability is unconfirmed. The script's stop-on-failure behavior is implemented and no pass is fabricated.
+﻿Pipeline run: 2026-12-15T22:05:35.7583021+02:00
+Checkout: repository C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT
+  Determining projects to restore...
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+  Restored C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceB\ServiceB.csproj (in 1.74 sec).
+  Restored C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj (in 1.74 sec).
+  Restored C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj (in 1.74 sec).
+  2 of 5 projects are up-to-date for restore.
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  WsClient -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\WsClient\bin\Debug\net10.0\WsClient.dll
+  SoapClient -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\SoapClient\bin\Debug\net10.0\SoapClient.dll
+  ServiceB -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceB\bin\Debug\net10.0\ServiceB.dll
+  ServiceA -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\bin\Debug\net10.0\ServiceA.dll
+  ServiceA.Tests -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.Tests.dll
+Build succeeded.
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+    4 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:11.63
+Test run for C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:05.15]     ServiceA.Tests.RequiredIntegrationTests.SoapEndpointReflectsRestCreatedEnrolmentAndReturnsSoap11FaultForUnknownResource [FAIL]
+[xUnit.net 00:00:05.18]     ServiceA.Tests.RequiredIntegrationTests.GrpcCapacityContract_ReserveAdjustReleaseRejectsDuplicateAndInvalidRequests [FAIL]
+[xUnit.net 00:00:05.19]     ServiceA.Tests.RequiredIntegrationTests.WebSocketSubscriptionValidatesInputsAndReceivesThreeEventsOnOneConnection [FAIL]
+[xUnit.net 00:00:05.19]     ServiceA.Tests.RequiredIntegrationTests.InsufficientCapacity_RejectsCreateAndUpdateWithoutChangingEitherState [FAIL]
+[xUnit.net 00:00:05.19]     ServiceA.Tests.GrpcFailureTests.UnavailableRelease_Returns503AndLeavesEnrolmentActive [FAIL]
+[xUnit.net 00:00:05.19]     ServiceA.Tests.GrpcFailureTests.UnavailableReserve_Returns503AndDoesNotCreateEnrolment [FAIL]
+[xUnit.net 00:00:05.19]     ServiceA.Tests.GrpcFailureTests.UnavailableAdjust_Returns503AndLeavesEnrolmentAndCapacityUnchanged [FAIL]
+[xUnit.net 00:00:05.19]     ServiceA.Tests.EnrolmentApiTests.Get_MalformedId_Returns404 [FAIL]
+[xUnit.net 00:00:05.20]     ServiceA.Tests.EnrolmentApiTests.Create_RejectsMissingTeam_UnknownCourse_AndNonPositiveSeats [FAIL]
+  Failed ServiceA.Tests.RequiredIntegrationTests.SoapEndpointReflectsRestCreatedEnrolmentAndReturnsSoap11FaultForUnknownResource [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.RequiredIntegrationTests.GrpcCapacityContract_ReserveAdjustReleaseRejectsDuplicateAndInvalidRequests [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.RequiredIntegrationTests.WebSocketSubscriptionValidatesInputsAndReceivesThreeEventsOnOneConnection [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.RequiredIntegrationTests.InsufficientCapacity_RejectsCreateAndUpdateWithoutChangingEitherState [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.GrpcFailureTests.UnavailableRelease_Returns503AndLeavesEnrolmentActive [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.GrpcFailureTests.UnavailableReserve_Returns503AndDoesNotCreateEnrolment [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.GrpcFailureTests.UnavailableAdjust_Returns503AndLeavesEnrolmentAndCapacityUnchanged [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Get_MalformedId_Returns404 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Create_RejectsMissingTeam_UnknownCourse_AndNonPositiveSeats [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+[xUnit.net 00:00:05.21]     ServiceA.Tests.EnrolmentApiTests.Delete_CancelsEnrolment_AndAllowsANewActiveEnrolment [FAIL]
+[xUnit.net 00:00:05.21]     ServiceA.Tests.EnrolmentApiTests.Delete_SecondTime_Returns409_AndLeavesCancelled [FAIL]
+[xUnit.net 00:00:05.21]     ServiceA.Tests.EnrolmentApiTests.Delete_Unknown_Returns404 [FAIL]
+[xUnit.net 00:00:05.21]     ServiceA.Tests.EnrolmentApiTests.Create_SecondActiveEnrolmentForSameTeamAndCourse_Returns409 [FAIL]
+[xUnit.net 00:00:05.22]     ServiceA.Tests.EnrolmentApiTests.Create_Returns201_AndGetReturnsTheSameEnrolment [FAIL]
+[xUnit.net 00:00:05.22]     ServiceA.Tests.EnrolmentApiTests.Update_Unknown_Returns404 [FAIL]
+[xUnit.net 00:00:05.22]     ServiceA.Tests.EnrolmentApiTests.Update_SeatLimitViolation_Returns400_AndLeavesStateUnchanged [FAIL]
+[xUnit.net 00:00:05.22]     ServiceA.Tests.EnrolmentApiTests.Update_DuplicateActiveEnrolment_Returns409_AndLeavesStateUnchanged [FAIL]
+[xUnit.net 00:00:05.22]     ServiceA.Tests.EnrolmentApiTests.Update_ChangesSeats_WithoutConflictingWithItself [FAIL]
+  Failed ServiceA.Tests.EnrolmentApiTests.Delete_CancelsEnrolment_AndAllowsANewActiveEnrolment [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Delete_SecondTime_Returns409_AndLeavesCancelled [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Delete_Unknown_Returns404 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Create_SecondActiveEnrolmentForSameTeamAndCourse_Returns409 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Create_Returns201_AndGetReturnsTheSameEnrolment [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Update_Unknown_Returns404 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Update_SeatLimitViolation_Returns400_AndLeavesStateUnchanged [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Update_DuplicateActiveEnrolment_Returns409_AndLeavesStateUnchanged [1 ms]
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.Reset_ClearsEnrolments_AndEchoesAssignmentConfig [FAIL]
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.OpenApi_IncludesRequestAndResponseExamples_AndIsExported [FAIL]
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.Update_Cancelled_Returns409 [FAIL]
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.Jwt_MissingInvalidExpiredWrongAudienceAndUserRoleReturn401Or403 [FAIL]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.SeatLimit_FollowsAssignmentConfig [FAIL]
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.Get_UnknownId_Returns404 [FAIL]
+[xUnit.net 00:00:05.23]     ServiceA.Tests.EnrolmentApiTests.Create_AllowsSameTeamOnAnotherCourse_AndAnotherTeamOnSameCourse [FAIL]
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Update_ChangesSeats_WithoutConflictingWithItself [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+[xUnit.net 00:00:05.34]     [Test Collection Cleanup Failure (Service A and B integration)] System.IO.FileLoadException
+  Failed ServiceA.Tests.EnrolmentApiTests.Reset_ClearsEnrolments_AndEchoesAssignmentConfig [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.OpenApi_IncludesRequestAndResponseExamples_AndIsExported [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Update_Cancelled_Returns409 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Jwt_MissingInvalidExpiredWrongAudienceAndUserRoleReturn401Or403 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.SeatLimit_FollowsAssignmentConfig [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Get_UnknownId_Returns404 [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+  Failed ServiceA.Tests.EnrolmentApiTests.Create_AllowsSameTeamOnAnotherCourse_AndAnotherTeamOnSameCourse [1 ms]
+  Error Message:
+   System.IO.FileLoadException : Could not load file or assembly 'C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.dll'. An Application Control policy has blocked this file. (0x800711C7)
+  Stack Trace:
+     at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+   at System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start[TStateMachine](TStateMachine& stateMachine)
+   at ServiceA.Tests.IntegrationFixture.InitializeAsync()
+Failed!  - Failed:    25, Passed:     0, Skipped:     0, Total:    25, Duration: 89 ms - ServiceA.Tests.dll (net10.0)

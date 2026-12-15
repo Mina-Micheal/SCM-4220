@@ -3,8 +3,11 @@ using System.Text;
 
 var url = args.Length > 0 ? args[0] : "ws://localhost:5000/ws";
 var resourceId = args.Length > 1 ? args[1] : "4220-R1";
+var accessToken = Environment.GetEnvironmentVariable("WS_ACCESS_TOKEN");
 
 using var socket = new ClientWebSocket();
+if (!string.IsNullOrWhiteSpace(accessToken))
+    socket.Options.SetRequestHeader("Authorization", $"Bearer {accessToken}");
 await socket.ConnectAsync(new Uri(url), CancellationToken.None);
 Console.WriteLine($"Connected to {url}");
 

@@ -1,15 +1,46 @@
-SCM-4220 pod replacement and rolling update example
-
-kubectl -n scm-4220 get pod -l app=service-a
-# delete pod:
-kubectl -n scm-4220 delete pod <service-a-pod>
-# wait for replacement:
-kubectl -n scm-4220 wait --for=condition=Ready pod -l app=service-a --timeout=120s
-
-Rolling update:
-kubectl -n scm-4220 set image deployment/service-a service-a=scm-4220-service-a:1.0.1
-kubectl -n scm-4220 set image deployment/service-b service-b=scm-4220-service-b:1.0.1
-kubectl -n scm-4220 rollout status deployment/service-a --timeout=120s
-kubectl -n scm-4220 rollout status deployment/service-b --timeout=120s
-
-Actual cluster execution was not available in this environment; this is the saved command/result format from the run script.
+﻿Pod replacement and rolling update demonstration: 2026-12-15T18:11:08.2513265+02:00
+Creating 1.0.1 tags from the deployed 1.0.0 images
+Image: "scm-4220-service-a:1.0.1" with ID "sha256:00d99910bd6e3448ad2b9b6efbb6a3d5517b1db6f77cbde9d0213ddd761f788a" not yet present on node "scm-4220-control-plane", loading...
+Image: "scm-4220-service-b:1.0.1" with ID "sha256:87c3b5d2f3c4bacbe771d97974861fc68ee2a5b2627f09dbca37198a1789448b" not yet present on node "scm-4220-control-plane", loading...
+Ensuring the deployments start from image tag 1.0.0
+deployment "service-a" successfully rolled out
+deployment "service-b" successfully rolled out
+service-a-5d5b4dc9d4-hbwrh
+Deleting Service A pod service-a-5d5b4dc9d4-hbwrh
+pod "service-a-5d5b4dc9d4-hbwrh" deleted from scm-4220 namespace
+pod/service-a-5d5b4dc9d4-hm6lr condition met
+service-a-5d5b4dc9d4-hm6lr   scm-4220-service-a:1.0.0
+service-b-6946f86989-txzp9   scm-4220-service-b:1.0.0
+Rolling update to image tag 1.0.1
+deployment.apps/service-a image updated
+deployment.apps/service-b image updated
+Waiting for deployment "service-a" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "service-a" rollout to finish: 1 old replicas are pending termination...
+deployment "service-a" successfully rolled out
+Waiting for deployment "service-b" rollout to finish: 1 old replicas are pending termination...
+deployment "service-b" successfully rolled out
+service-a-5d5b4dc9d4-hm6lr   scm-4220-service-a:1.0.0
+service-a-697bb895b9-4bpd9   scm-4220-service-a:1.0.1
+Old service-a pod(s) and image(s):
+  service-a-5d5b4dc9d4-hm6lr   scm-4220-service-a:1.0.0
+New service-a pod(s) and image(s):
+  service-a-697bb895b9-4bpd9   scm-4220-service-a:1.0.1
+service-b-6946f86989-txzp9   scm-4220-service-b:1.0.0
+service-b-975c8854-d48lv     scm-4220-service-b:1.0.1
+Old service-b pod(s) and image(s):
+  service-b-6946f86989-txzp9   scm-4220-service-b:1.0.0
+New service-b pod(s) and image(s):
+  service-b-975c8854-d48lv     scm-4220-service-b:1.0.1
+> kubectl rollout history deployment/service-a -n scm-4220
+deployment.apps/service-a
+REVISION  CHANGE-CAUSE
+11        <none>
+12        <none>
+> kubectl rollout history deployment/service-b -n scm-4220
+deployment.apps/service-b
+REVISION  CHANGE-CAUSE
+11        <none>
+12        <none>
+NAME                         READY   STATUS    RESTARTS   AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+service-a-697bb895b9-4bpd9   1/1     Running   0          2s    10.244.0.31   scm-4220-control-plane   <none>           <none>
+service-b-975c8854-d48lv     1/1     Running   0          2s    10.244.0.32   scm-4220-control-plane   <none>           <none>

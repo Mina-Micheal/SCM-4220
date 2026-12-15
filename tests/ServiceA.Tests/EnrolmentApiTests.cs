@@ -317,6 +317,18 @@ public class EnrolmentApiTests
         Assert.Contains("\"example\"", json);
         Assert.Contains("Cancelled", json);
 
+        using (var swaggerDocument = JsonDocument.Parse(json))
+        {
+            var bearerScheme = swaggerDocument.RootElement
+                .GetProperty("components")
+                .GetProperty("securitySchemes")
+                .GetProperty("Bearer");
+            Assert.Equal("http", bearerScheme.GetProperty("type").GetString());
+            Assert.Equal("bearer", bearerScheme.GetProperty("scheme").GetString());
+            Assert.Equal("JWT", bearerScheme.GetProperty("bearerFormat").GetString());
+            Assert.True(swaggerDocument.RootElement.GetProperty("security").GetArrayLength() > 0);
+        }
+
         var root = FindRepoRoot();
         var docs = Path.Combine(root, "docs");
         Directory.CreateDirectory(docs);

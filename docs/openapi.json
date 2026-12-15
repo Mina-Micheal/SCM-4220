@@ -1,483 +1,496 @@
-﻿{
-    "openapi":  "3.0.4",
-    "info":  {
-                 "title":  "SCM-4220 Service A - Enrolments",
-                 "description":  "Training enrolments (Service A). Rules loaded from assignment-config.json: seats must be 1..maxSeatsPerEnrolment, and a team may have only one active enrolment per course. DELETE cancels an enrolment. Seat-pool capacity is enforced with Service B from phase 2.",
-                 "version":  "v1"
-             },
-    "paths":  {
-                  "/admin/reset":  {
-                                       "post":  {
-                                                    "tags":  [
-                                                                 "Admin"
-                                                             ],
-                                                    "summary":  "Drop every enrolment and report the seed values loaded from assignment-config.json.",
-                                                    "responses":  {
-                                                                      "200":  {
-                                                                                  "description":  "OK",
-                                                                                  "content":  {
-                                                                                                  "application/json":  {
-                                                                                                                           "schema":  {
-                                                                                                                                          "$ref":  "#/components/schemas/ResetResponse"
-                                                                                                                                      },
-                                                                                                                           "example":  {
-                                                                                                                                           "reset":  true,
-                                                                                                                                           "assignmentNumber":  4220,
-                                                                                                                                           "project":  "Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)",
-                                                                                                                                           "maxSeatsPerEnrolment":  5,
-                                                                                                                                           "resources":  [
-                                                                                                                                                             {
-                                                                                                                                                                 "resourceId":  "4220-R1",
-                                                                                                                                                                 "initialCapacity":  4240
-                                                                                                                                                             },
-                                                                                                                                                             {
-                                                                                                                                                                 "resourceId":  "4220-R2",
-                                                                                                                                                                 "initialCapacity":  4245
-                                                                                                                                                             },
-                                                                                                                                                             {
-                                                                                                                                                                 "resourceId":  "4220-R3",
-                                                                                                                                                                 "initialCapacity":  4250
-                                                                                                                                                             }
-                                                                                                                                                         ]
-                                                                                                                                       }
-                                                                                                                       }
-                                                                                              }
-                                                                              }
-                                                                  }
-                                                }
-                                   },
-                  "/api/enrolments":  {
-                                          "post":  {
-                                                       "tags":  [
-                                                                    "Enrolments"
-                                                                ],
-                                                       "summary":  "Create an active enrolment. Fails with 409 if that team already has one on the course.",
-                                                       "requestBody":  {
-                                                                           "content":  {
-                                                                                           "application/json":  {
-                                                                                                                    "schema":  {
-                                                                                                                                   "$ref":  "#/components/schemas/CreateEnrolmentRequest"
-                                                                                                                               },
-                                                                                                                    "example":  {
-                                                                                                                                    "teamId":  "team-1",
-                                                                                                                                    "courseId":  "4220-R1",
-                                                                                                                                    "seats":  2
-                                                                                                                                }
-                                                                                                                },
-                                                                                           "text/json":  {
-                                                                                                             "schema":  {
-                                                                                                                            "$ref":  "#/components/schemas/CreateEnrolmentRequest"
-                                                                                                                        }
-                                                                                                         },
-                                                                                           "application/*+json":  {
-                                                                                                                      "schema":  {
-                                                                                                                                     "$ref":  "#/components/schemas/CreateEnrolmentRequest"
-                                                                                                                                 }
-                                                                                                                  }
-                                                                                       }
-                                                                       },
-                                                       "responses":  {
-                                                                         "201":  {
-                                                                                     "description":  "Created",
-                                                                                     "content":  {
-                                                                                                     "application/json":  {
-                                                                                                                              "schema":  {
-                                                                                                                                             "$ref":  "#/components/schemas/EnrolmentResponse"
-                                                                                                                                         },
-                                                                                                                              "example":  {
-                                                                                                                                              "id":  "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-                                                                                                                                              "teamId":  "team-1",
-                                                                                                                                              "courseId":  "4220-R1",
-                                                                                                                                              "seats":  2,
-                                                                                                                                              "status":  "Active",
-                                                                                                                                              "createdAt":  "2026-12-14T12:00:00+00:00",
-                                                                                                                                              "updatedAt":  "2026-12-14T12:00:00+00:00"
-                                                                                                                                          }
-                                                                                                                          }
-                                                                                                 }
-                                                                                 },
-                                                                         "400":  {
-                                                                                     "description":  "Bad Request",
-                                                                                     "content":  {
-                                                                                                     "application/json":  {
-                                                                                                                              "schema":  {
-                                                                                                                                             "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                         },
-                                                                                                                              "example":  {
-                                                                                                                                              "error":  "seats must be between 1 and 5."
-                                                                                                                                          }
-                                                                                                                          }
-                                                                                                 }
-                                                                                 },
-                                                                         "409":  {
-                                                                                     "description":  "Conflict",
-                                                                                     "content":  {
-                                                                                                     "application/json":  {
-                                                                                                                              "schema":  {
-                                                                                                                                             "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                         },
-                                                                                                                              "example":  {
-                                                                                                                                              "error":  "Team \u0027team-1\u0027 already has an active enrolment for course \u00274220-R1\u0027."
-                                                                                                                                          }
-                                                                                                                          }
-                                                                                                 }
-                                                                                 }
-                                                                     }
-                                                   }
-                                      },
-                  "/api/enrolments/{id}":  {
-                                               "get":  {
-                                                           "tags":  [
-                                                                        "Enrolments"
-                                                                    ],
-                                                           "summary":  "Fetch one enrolment, including a cancelled one.",
-                                                           "parameters":  [
-                                                                              {
-                                                                                  "name":  "id",
-                                                                                  "in":  "path",
-                                                                                  "required":  true,
-                                                                                  "schema":  {
-                                                                                                 "type":  "string",
-                                                                                                 "format":  "uuid"
-                                                                                             }
-                                                                              }
-                                                                          ],
-                                                           "responses":  {
-                                                                             "200":  {
-                                                                                         "description":  "OK",
-                                                                                         "content":  {
-                                                                                                         "application/json":  {
-                                                                                                                                  "schema":  {
-                                                                                                                                                 "$ref":  "#/components/schemas/EnrolmentResponse"
-                                                                                                                                             },
-                                                                                                                                  "example":  {
-                                                                                                                                                  "id":  "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-                                                                                                                                                  "teamId":  "team-1",
-                                                                                                                                                  "courseId":  "4220-R1",
-                                                                                                                                                  "seats":  2,
-                                                                                                                                                  "status":  "Active",
-                                                                                                                                                  "createdAt":  "2026-12-14T12:00:00+00:00",
-                                                                                                                                                  "updatedAt":  "2026-12-14T12:00:00+00:00"
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                     }
-                                                                                     },
-                                                                             "404":  {
-                                                                                         "description":  "Not Found",
-                                                                                         "content":  {
-                                                                                                         "application/json":  {
-                                                                                                                                  "schema":  {
-                                                                                                                                                 "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                             },
-                                                                                                                                  "example":  {
-                                                                                                                                                  "error":  "Enrolment \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found."
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                     }
-                                                                                     }
-                                                                         }
-                                                       },
-                                               "put":  {
-                                                           "tags":  [
-                                                                        "Enrolments"
-                                                                    ],
-                                                           "summary":  "Replace team, course, and seats on an active enrolment.",
-                                                           "parameters":  [
-                                                                              {
-                                                                                  "name":  "id",
-                                                                                  "in":  "path",
-                                                                                  "required":  true,
-                                                                                  "schema":  {
-                                                                                                 "type":  "string",
-                                                                                                 "format":  "uuid"
-                                                                                             }
-                                                                              }
-                                                                          ],
-                                                           "requestBody":  {
-                                                                               "content":  {
-                                                                                               "application/json":  {
-                                                                                                                        "schema":  {
-                                                                                                                                       "$ref":  "#/components/schemas/UpdateEnrolmentRequest"
-                                                                                                                                   },
-                                                                                                                        "example":  {
-                                                                                                                                        "teamId":  "team-1",
-                                                                                                                                        "courseId":  "4220-R2",
-                                                                                                                                        "seats":  5
-                                                                                                                                    }
-                                                                                                                    },
-                                                                                               "text/json":  {
-                                                                                                                 "schema":  {
-                                                                                                                                "$ref":  "#/components/schemas/UpdateEnrolmentRequest"
-                                                                                                                            }
-                                                                                                             },
-                                                                                               "application/*+json":  {
-                                                                                                                          "schema":  {
-                                                                                                                                         "$ref":  "#/components/schemas/UpdateEnrolmentRequest"
-                                                                                                                                     }
-                                                                                                                      }
-                                                                                           }
-                                                                           },
-                                                           "responses":  {
-                                                                             "200":  {
-                                                                                         "description":  "OK",
-                                                                                         "content":  {
-                                                                                                         "application/json":  {
-                                                                                                                                  "schema":  {
-                                                                                                                                                 "$ref":  "#/components/schemas/EnrolmentResponse"
-                                                                                                                                             },
-                                                                                                                                  "example":  {
-                                                                                                                                                  "id":  "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-                                                                                                                                                  "teamId":  "team-1",
-                                                                                                                                                  "courseId":  "4220-R2",
-                                                                                                                                                  "seats":  5,
-                                                                                                                                                  "status":  "Active",
-                                                                                                                                                  "createdAt":  "2026-12-14T12:00:00+00:00",
-                                                                                                                                                  "updatedAt":  "2026-12-14T12:00:00+00:00"
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                     }
-                                                                                     },
-                                                                             "400":  {
-                                                                                         "description":  "Bad Request",
-                                                                                         "content":  {
-                                                                                                         "application/json":  {
-                                                                                                                                  "schema":  {
-                                                                                                                                                 "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                             },
-                                                                                                                                  "example":  {
-                                                                                                                                                  "error":  "seats must be between 1 and 5."
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                     }
-                                                                                     },
-                                                                             "404":  {
-                                                                                         "description":  "Not Found",
-                                                                                         "content":  {
-                                                                                                         "application/json":  {
-                                                                                                                                  "schema":  {
-                                                                                                                                                 "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                             },
-                                                                                                                                  "example":  {
-                                                                                                                                                  "error":  "Enrolment \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found."
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                     }
-                                                                                     },
-                                                                             "409":  {
-                                                                                         "description":  "Conflict",
-                                                                                         "content":  {
-                                                                                                         "application/json":  {
-                                                                                                                                  "schema":  {
-                                                                                                                                                 "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                             },
-                                                                                                                                  "example":  {
-                                                                                                                                                  "error":  "Team \u0027team-1\u0027 already has an active enrolment for course \u00274220-R1\u0027."
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                     }
-                                                                                     }
-                                                                         }
-                                                       },
-                                               "delete":  {
-                                                              "tags":  [
-                                                                           "Enrolments"
-                                                                       ],
-                                                              "summary":  "Cancel an enrolment. The record stays and no longer counts as active.",
-                                                              "parameters":  [
-                                                                                 {
-                                                                                     "name":  "id",
-                                                                                     "in":  "path",
-                                                                                     "required":  true,
-                                                                                     "schema":  {
-                                                                                                    "type":  "string",
-                                                                                                    "format":  "uuid"
-                                                                                                }
-                                                                                 }
-                                                                             ],
-                                                              "responses":  {
-                                                                                "200":  {
-                                                                                            "description":  "OK",
-                                                                                            "content":  {
-                                                                                                            "application/json":  {
-                                                                                                                                     "schema":  {
-                                                                                                                                                    "$ref":  "#/components/schemas/EnrolmentResponse"
-                                                                                                                                                },
-                                                                                                                                     "example":  {
-                                                                                                                                                     "id":  "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-                                                                                                                                                     "teamId":  "team-1",
-                                                                                                                                                     "courseId":  "4220-R1",
-                                                                                                                                                     "seats":  2,
-                                                                                                                                                     "status":  "Cancelled",
-                                                                                                                                                     "createdAt":  "2026-12-14T12:00:00+00:00",
-                                                                                                                                                     "updatedAt":  "2026-12-14T12:00:00+00:00"
-                                                                                                                                                 }
-                                                                                                                                 }
-                                                                                                        }
-                                                                                        },
-                                                                                "404":  {
-                                                                                            "description":  "Not Found",
-                                                                                            "content":  {
-                                                                                                            "application/json":  {
-                                                                                                                                     "schema":  {
-                                                                                                                                                    "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                                },
-                                                                                                                                     "example":  {
-                                                                                                                                                     "error":  "Enrolment \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found."
-                                                                                                                                                 }
-                                                                                                                                 }
-                                                                                                        }
-                                                                                        },
-                                                                                "409":  {
-                                                                                            "description":  "Conflict",
-                                                                                            "content":  {
-                                                                                                            "application/json":  {
-                                                                                                                                     "schema":  {
-                                                                                                                                                    "$ref":  "#/components/schemas/ErrorResponse"
-                                                                                                                                                },
-                                                                                                                                     "example":  {
-                                                                                                                                                     "error":  "Enrolment is already cancelled."
-                                                                                                                                                 }
-                                                                                                                                 }
-                                                                                                        }
-                                                                                        }
-                                                                            }
-                                                          }
-                                           }
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "SCM-4220 Service A - Enrolments",
+    "description": "Training enrolments (Service A). Rules loaded from assignment-config.json: seats must be 1..maxSeatsPerEnrolment, and a team may have only one active enrolment per course. DELETE cancels an enrolment. Seat-pool capacity is enforced with Service B from phase 2.",
+    "version": "v1"
+  },
+  "paths": {
+    "/admin/reset": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Drop every enrolment and report the seed values loaded from assignment-config.json.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetResponse"
+                },
+                "example": {
+                  "reset": true,
+                  "assignmentNumber": 4220,
+                  "project": "Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)",
+                  "maxSeatsPerEnrolment": 5,
+                  "resources": [
+                    {
+                      "resourceId": "4220-R1",
+                      "initialCapacity": 4240
+                    },
+                    {
+                      "resourceId": "4220-R2",
+                      "initialCapacity": 4245
+                    },
+                    {
+                      "resourceId": "4220-R3",
+                      "initialCapacity": 4250
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/enrolments": {
+      "post": {
+        "tags": [
+          "Enrolments"
+        ],
+        "summary": "Create an active enrolment. Fails with 409 if that team already has one on the course.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrolmentRequest"
               },
-    "components":  {
-                       "schemas":  {
-                                       "CreateEnrolmentRequest":  {
-                                                                      "type":  "object",
-                                                                      "properties":  {
-                                                                                         "teamId":  {
-                                                                                                        "type":  "string",
-                                                                                                        "nullable":  true
-                                                                                                    },
-                                                                                         "courseId":  {
-                                                                                                          "type":  "string",
-                                                                                                          "nullable":  true
-                                                                                                      },
-                                                                                         "seats":  {
-                                                                                                       "type":  "integer",
-                                                                                                       "format":  "int32"
-                                                                                                   }
-                                                                                     },
-                                                                      "additionalProperties":  false
-                                                                  },
-                                       "EnrolmentResponse":  {
-                                                                 "type":  "object",
-                                                                 "properties":  {
-                                                                                    "id":  {
-                                                                                               "type":  "string",
-                                                                                               "format":  "uuid"
-                                                                                           },
-                                                                                    "teamId":  {
-                                                                                                   "type":  "string",
-                                                                                                   "nullable":  true
-                                                                                               },
-                                                                                    "courseId":  {
-                                                                                                     "type":  "string",
-                                                                                                     "nullable":  true
-                                                                                                 },
-                                                                                    "seats":  {
-                                                                                                  "type":  "integer",
-                                                                                                  "format":  "int32"
-                                                                                              },
-                                                                                    "status":  {
-                                                                                                   "type":  "string",
-                                                                                                   "description":  "\"Active\" or \"Cancelled\".",
-                                                                                                   "nullable":  true
-                                                                                               },
-                                                                                    "createdAt":  {
-                                                                                                      "type":  "string",
-                                                                                                      "format":  "date-time"
-                                                                                                  },
-                                                                                    "updatedAt":  {
-                                                                                                      "type":  "string",
-                                                                                                      "format":  "date-time"
-                                                                                                  }
-                                                                                },
-                                                                 "additionalProperties":  false
-                                                             },
-                                       "ErrorResponse":  {
-                                                             "type":  "object",
-                                                             "properties":  {
-                                                                                "error":  {
-                                                                                              "type":  "string",
-                                                                                              "nullable":  true
-                                                                                          }
-                                                                            },
-                                                             "additionalProperties":  false
-                                                         },
-                                       "ResetResponse":  {
-                                                             "type":  "object",
-                                                             "properties":  {
-                                                                                "reset":  {
-                                                                                              "type":  "boolean"
-                                                                                          },
-                                                                                "assignmentNumber":  {
-                                                                                                         "type":  "integer",
-                                                                                                         "format":  "int32"
-                                                                                                     },
-                                                                                "project":  {
-                                                                                                "type":  "string",
-                                                                                                "nullable":  true
-                                                                                            },
-                                                                                "maxSeatsPerEnrolment":  {
-                                                                                                             "type":  "integer",
-                                                                                                             "format":  "int32"
-                                                                                                         },
-                                                                                "resources":  {
-                                                                                                  "type":  "array",
-                                                                                                  "items":  {
-                                                                                                                "$ref":  "#/components/schemas/ResourceSeed"
-                                                                                                            },
-                                                                                                  "nullable":  true
-                                                                                              }
-                                                                            },
-                                                             "additionalProperties":  false
-                                                         },
-                                       "ResourceSeed":  {
-                                                            "type":  "object",
-                                                            "properties":  {
-                                                                               "resourceId":  {
-                                                                                                  "type":  "string",
-                                                                                                  "nullable":  true
-                                                                                              },
-                                                                               "initialCapacity":  {
-                                                                                                       "type":  "integer",
-                                                                                                       "format":  "int32"
-                                                                                                   }
-                                                                           },
-                                                            "additionalProperties":  false,
-                                                            "description":  "One course (resource). InitialCapacity is the seat pool Service B will own\r\nfrom phase 2. Phase 1 records it so the seed data is already in place."
-                                                        },
-                                       "UpdateEnrolmentRequest":  {
-                                                                      "type":  "object",
-                                                                      "properties":  {
-                                                                                         "teamId":  {
-                                                                                                        "type":  "string",
-                                                                                                        "nullable":  true
-                                                                                                    },
-                                                                                         "courseId":  {
-                                                                                                          "type":  "string",
-                                                                                                          "nullable":  true
-                                                                                                      },
-                                                                                         "seats":  {
-                                                                                                       "type":  "integer",
-                                                                                                       "format":  "int32"
-                                                                                                   }
-                                                                                     },
-                                                                      "additionalProperties":  false
-                                                                  }
-                                   }
-                   },
-    "tags":  [
-                 {
-                     "name":  "Admin"
-                 },
-                 {
-                     "name":  "Enrolments"
-                 }
-             ]
+              "example": {
+                "teamId": "team-1",
+                "courseId": "4220-R1",
+                "seats": 2
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrolmentRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrolmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolmentResponse"
+                },
+                "example": {
+                  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "teamId": "team-1",
+                  "courseId": "4220-R1",
+                  "seats": 2,
+                  "status": "Active",
+                  "createdAt": "2026-12-14T12:00:00\u002B00:00",
+                  "updatedAt": "2026-12-14T12:00:00\u002B00:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "seats must be between 1 and 5."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Team \u0027team-1\u0027 already has an active enrolment for course \u00274220-R1\u0027."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/enrolments/{id}": {
+      "get": {
+        "tags": [
+          "Enrolments"
+        ],
+        "summary": "Fetch one enrolment, including a cancelled one.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolmentResponse"
+                },
+                "example": {
+                  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "teamId": "team-1",
+                  "courseId": "4220-R1",
+                  "seats": 2,
+                  "status": "Active",
+                  "createdAt": "2026-12-14T12:00:00\u002B00:00",
+                  "updatedAt": "2026-12-14T12:00:00\u002B00:00"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Enrolment \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found."
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Enrolments"
+        ],
+        "summary": "Replace team, course, and seats on an active enrolment.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnrolmentRequest"
+              },
+              "example": {
+                "teamId": "team-1",
+                "courseId": "4220-R2",
+                "seats": 5
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnrolmentRequest"
+              }
+            },
+            "application/*\u002Bjson": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnrolmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolmentResponse"
+                },
+                "example": {
+                  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "teamId": "team-1",
+                  "courseId": "4220-R2",
+                  "seats": 5,
+                  "status": "Active",
+                  "createdAt": "2026-12-14T12:00:00\u002B00:00",
+                  "updatedAt": "2026-12-14T12:00:00\u002B00:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "seats must be between 1 and 5."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Enrolment \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Team \u0027team-1\u0027 already has an active enrolment for course \u00274220-R1\u0027."
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Enrolments"
+        ],
+        "summary": "Cancel an enrolment. The record stays and no longer counts as active.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolmentResponse"
+                },
+                "example": {
+                  "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "teamId": "team-1",
+                  "courseId": "4220-R1",
+                  "seats": 2,
+                  "status": "Cancelled",
+                  "createdAt": "2026-12-14T12:00:00\u002B00:00",
+                  "updatedAt": "2026-12-14T12:00:00\u002B00:00"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Enrolment \u00273fa85f64-5717-4562-b3fc-2c963f66afa6\u0027 was not found."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": "Enrolment is already cancelled."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateEnrolmentRequest": {
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "string",
+            "nullable": true
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolmentResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "teamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "string",
+            "nullable": true
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string",
+            "description": "\u0022Active\u0022 or \u0022Cancelled\u0022.",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResetResponse": {
+        "type": "object",
+        "properties": {
+          "reset": {
+            "type": "boolean"
+          },
+          "assignmentNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "project": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxSeatsPerEnrolment": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceSeed"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResourceSeed": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "initialCapacity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One course (resource). InitialCapacity is the seat pool Service B will own\nfrom phase 2. Phase 1 records it so the seed data is already in place."
+      },
+      "UpdateEnrolmentRequest": {
+        "type": "object",
+        "properties": {
+          "teamId": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseId": {
+            "type": "string",
+            "nullable": true
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Enter a JWT bearer token.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Admin"
+    },
+    {
+      "name": "Enrolments"
+    }
+  ]
 }

@@ -1,9 +1,22 @@
 pipeline {
   agent any
+  parameters {
+	choice(name: 'TEST_MODE', choices: ['docker', 'host'], description: 'Run tests in Docker (default; avoids Windows Application Control) or on the agent host')
+  }
   stages {
 	stage('Checkout') { steps { checkout scm } }
 	stage('Build') { steps { sh 'dotnet build SCM-4220.sln' } }
-	stage('Test') { steps { sh 'dotnet test SCM-4220.sln --no-build' } }
+	stage('Test') {
+	  steps {
+		 script {
+		   if (params.TEST_MODE == 'docker') {
+			 sh 'pwsh -NoProfile -File scripts/run-tests.ps1'
+		   } else {
+			 sh 'dotnet test SCM-4220.sln --no-build'
+		   }
+		 }
+	  }
+	}
 	stage('Docker Build') {
 	  when { expression { currentBuild.currentResult == 'SUCCESS' } }
 	  steps {
@@ -19,6 +32,9 @@ pipeline {
 		sh 'kubectl apply -f k8s/namespace.yaml'
 		sh 'kubectl apply -f k8s/service-a.yaml'
 		sh 'kubectl apply -f k8s/service-b.yaml'
+		sh 'kubectl -n scm-4220 rollout status deployment/service-a --timeout=120s'
+		sh 'kubectl -n scm-4220 rollout status deployment/service-b --timeout=120s'
+		sh 'kubectl -n scm-4220 get pods'
 	  }
 	}
   }

@@ -1,0 +1,288 @@
+﻿Pipeline run: 2026-12-15T22:15:26.8619387+02:00
+Checkout: repository C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT
+Test mode: docker
+=== Build ===
+  Determining projects to restore...
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+  All projects are up-to-date for restore.
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  WsClient -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\WsClient\bin\Debug\net10.0\WsClient.dll
+  SoapClient -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\SoapClient\bin\Debug\net10.0\SoapClient.dll
+  ServiceB -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceB\bin\Debug\net10.0\ServiceB.dll
+  ServiceA -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\bin\Debug\net10.0\ServiceA.dll
+  ServiceA.Tests -> C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\bin\Debug\net10.0\ServiceA.Tests.dll
+Build succeeded.
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\SCM-4220.sln]
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\tests\ServiceA.Tests\ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+C:\Users\VICTUS\Desktop\SCM_ASSIGNMENT\src\ServiceA\ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+    4 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:00.94
+=== Test (docker) ===
+  Determining projects to restore...
+  Restored /workspace/src/WsClient/WsClient.csproj (in 202 ms).
+  Restored /workspace/src/SoapClient/SoapClient.csproj (in 202 ms).
+/workspace/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/workspace/SCM-4220.sln]
+/workspace/tests/ServiceA.Tests/ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/workspace/SCM-4220.sln]
+  Restored /workspace/src/ServiceB/ServiceB.csproj (in 37.91 sec).
+  Restored /workspace/src/ServiceA/ServiceA.csproj (in 37.93 sec).
+  Restored /workspace/tests/ServiceA.Tests/ServiceA.Tests.csproj (in 37.94 sec).
+/workspace/tests/ServiceA.Tests/ServiceA.Tests.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+/workspace/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  ServiceB -> /workspace/src/ServiceB/bin/Debug/net10.0/ServiceB.dll
+  ServiceA -> /workspace/src/ServiceA/bin/Debug/net10.0/ServiceA.dll
+  ServiceA.Tests -> /workspace/tests/ServiceA.Tests/bin/Debug/net10.0/ServiceA.Tests.dll
+Test run for /workspace/tests/ServiceA.Tests/bin/Debug/net10.0/ServiceA.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.27]   Discovering: ServiceA.Tests
+[xUnit.net 00:00:00.34]   Discovered:  ServiceA.Tests
+[xUnit.net 00:00:00.38]   Starting:    ServiceA.Tests
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://127.0.0.1:0'.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:39665
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/tests/ServiceA.Tests/bin/Debug/net10.0
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[35]
+      No XML encryptor configured. Key {5ac0cd41-ebf4-4c6b-a516-ced82a108e8c} may be persisted to storage in unencrypted form.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+      Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://127.0.0.1:0'.
+info: CoreWCF.Channels.ServiceModelHttpMiddleware[0]
+      Mapping CoreWCF branch app for path /soap/enrolments.svc
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:37207
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/tests/ServiceA.Tests/bin/Debug/net10.0
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'InvalidArgument' with detail 'Unknown resourceId 'unknown-resource'.' raised.
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Enrolment 'grpc-contract-enrolment' was already released.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'seats must be greater than zero.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Unknown resourceId 'no-such-resource'.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity for '4220-R1'.' raised.
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]
+      Error status code 'FailedPrecondition' with detail 'Insufficient capacity for '4220-R1'.' raised.
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+  Passed ServiceA.Tests.RequiredIntegrationTests.SoapEndpointReflectsRestCreatedEnrolmentAndReturnsSoap11FaultForUnknownResource [1 s]
+  Passed ServiceA.Tests.RequiredIntegrationTests.GrpcCapacityContract_ReserveAdjustReleaseRejectsDuplicateAndInvalidRequests [51 ms]
+  Passed ServiceA.Tests.RequiredIntegrationTests.WebSocketSubscriptionValidatesInputsAndReceivesThreeEventsOnOneConnection [111 ms]
+  Passed ServiceA.Tests.RequiredIntegrationTests.InsufficientCapacity_RejectsCreateAndUpdateWithoutChangingEitherState [54 ms]
+  Passed ServiceA.Tests.GrpcFailureTests.UnavailableRelease_Returns503AndLeavesEnrolmentActive [185 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: ServiceA[0]
+      Assignment 4220 (Training: Enrolment (Service A, transactions) / Seat capacity (Service B, capacity)). Max seats per enrolment: 5. Courses: 4220-R1=4240, 4220-R2=4245, 4220-R3=4250
+warn: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[60]
+      Storing keys in a directory '/root/.aspnet/DataProtection-Keys' that may not be persisted outside of the container. Protected data will be unavailable when container is destroyed. For more information go to https://aka.ms/aspnet/dataprotectionwarning
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://*:8080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /workspace/src/ServiceA
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed ServiceA.Tests.GrpcFailureTests.UnavailableReserve_Returns503AndDoesNotCreateEnrolment [117 ms]
+  Passed ServiceA.Tests.GrpcFailureTests.UnavailableAdjust_Returns503AndLeavesEnrolmentAndCapacityUnchanged [99 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Get_MalformedId_Returns404 [16 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_RejectsMissingTeam_UnknownCourse_AndNonPositiveSeats [44 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Delete_CancelsEnrolment_AndAllowsANewActiveEnrolment [27 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Delete_SecondTime_Returns409_AndLeavesCancelled [18 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Delete_Unknown_Returns404 [9 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_SecondActiveEnrolmentForSameTeamAndCourse_Returns409 [14 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_Returns201_AndGetReturnsTheSameEnrolment [14 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_Unknown_Returns404 [10 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_SeatLimitViolation_Returns400_AndLeavesStateUnchanged [15 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_DuplicateActiveEnrolment_Returns409_AndLeavesStateUnchanged [18 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_ChangesSeats_WithoutConflictingWithItself [16 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Reset_ClearsEnrolments_AndEchoesAssignmentConfig [59 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.OpenApi_IncludesRequestAndResponseExamples_AndIsExported [269 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Update_Cancelled_Returns409 [21 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Jwt_MissingInvalidExpiredWrongAudienceAndUserRoleReturn401Or403 [53 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.SeatLimit_FollowsAssignmentConfig [20 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:03.83]   Finished:    ServiceA.Tests
+  Passed ServiceA.Tests.EnrolmentApiTests.Get_UnknownId_Returns404 [10 ms]
+  Passed ServiceA.Tests.EnrolmentApiTests.Create_AllowsSameTeamOnAnotherCourse_AndAnotherTeamOnSameCourse [19 ms]
+Test Run Successful.
+Total tests: 25
+     Passed: 25
+ Total time: 4.8604 Seconds
+Docker exit code: 0
+=== Docker image build ===
+#0 building with "desktop-linux" instance using docker driver
+#1 [internal] load build definition from Dockerfile.service-a
+#1 transferring dockerfile: 449B 0.0s done
+#1 DONE 0.0s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 ...
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.2s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.7s
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 2B done
+#4 DONE 0.2s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
+#6 DONE 0.1s
+#7 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde
+#7 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde 0.1s done
+#7 DONE 0.1s
+#5 [internal] load build context
+#5 transferring context: 192.85kB 0.2s done
+#5 DONE 0.3s
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+#9 [build 3/5] COPY . .
+#9 DONE 1.9s
+#10 [build 4/5] RUN dotnet restore src/ServiceA/ServiceA.csproj
+#10 2.185   Determining projects to restore...
+#10 30.07 /src/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+#10 30.22   Restored /src/src/ServiceA/ServiceA.csproj (in 27.42 sec).
+#10 DONE 30.4s
+#11 [build 5/5] RUN dotnet publish src/ServiceA/ServiceA.csproj -c Release -o /out/publish --no-restore
+#11 1.717 /src/src/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+#11 7.538   ServiceA -> /src/src/ServiceA/bin/Release/net10.0/ServiceA.dll
+#11 7.684   ServiceA -> /out/publish/
+#11 DONE 7.9s
+#12 [final 2/3] WORKDIR /app
+#12 CACHED
+#13 [final 3/3] COPY --from=build /out/publish .
+#13 CACHED
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:582257a860468fb06f3ab5074183c0fe23f1195a829d7284e5b944f4b610127f done
+#14 exporting config sha256:04909428049dc3f6c09dbda9f0d6c471b2d1f67c9cbd03e9c90e6a72244432bb done
+#14 exporting attestation manifest sha256:11e00827e3c88b3612224d6ef580f007324afa1a4db82de78c624b75b453fb41
+#14 exporting attestation manifest sha256:11e00827e3c88b3612224d6ef580f007324afa1a4db82de78c624b75b453fb41 0.1s done
+#14 exporting manifest list sha256:4fb4c03e47f1056e618d0588a605ccadbb3e99f66068e19fae3171029e189334 0.0s done
+#14 naming to docker.io/library/scm-4220-service-a:1.0.0 done
+#14 unpacking to docker.io/library/scm-4220-service-a:1.0.0 0.0s done
+#14 DONE 0.2s
+#0 building with "desktop-linux" instance using docker driver
+#1 [internal] load build definition from Dockerfile.service-b
+#1 transferring dockerfile: 449B 0.0s done
+#1 DONE 0.0s
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 0.1s
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 0.6s
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde
+#6 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:90e7fd8e883c907d946b623372587fbca8c4f89e10823881f38409610c907fde 0.1s done
+#6 DONE 0.1s
+#7 [final 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784
+#7 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:70aed2775011f119f2f2cca25a498b252db7bd67e6a683fd2b76ac729c21e784 0.1s done
+#7 DONE 0.1s
+#5 [internal] load build context
+#5 transferring context: 183.37kB 0.1s done
+#5 DONE 0.2s
+#8 [build 2/5] WORKDIR /src
+#8 CACHED
+#9 [build 3/5] COPY . .
+#9 DONE 1.2s
+#10 [build 4/5] RUN dotnet restore src/ServiceB/ServiceB.csproj
+#10 1.811   Determining projects to restore...
+#10 46.84   Restored /src/src/ServiceB/ServiceB.csproj (in 44.4 sec).
+#10 DONE 47.0s
+#11 [build 5/5] RUN dotnet publish src/ServiceB/ServiceB.csproj -c Release -o /out/publish --no-restore
+#11 6.376   ServiceB -> /src/src/ServiceB/bin/Release/net10.0/ServiceB.dll
+#11 6.473   ServiceB -> /out/publish/
+#11 DONE 6.6s
+#12 [final 2/3] WORKDIR /app
+#12 CACHED
+#13 [final 3/3] COPY --from=build /out/publish .
+#13 CACHED
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:9213d0901d2521a8b9f9f9b85870c45231c425671131f3a778f7760e632276e5 done
+#14 exporting config sha256:571a4d3554b281328abb58f765be2ed7857731c82d4577a5509b5da982e0a4fc done
+#14 exporting attestation manifest sha256:41aecbcf10025742795d0d5462cbf2a765907d504d608af4719ad4dcc71eb550 0.1s done
+#14 exporting manifest list sha256:6561bf0a8ef265d0e5a25da1283ba362aeba4b6ad69370b4b1322d4ac9af018b
+#14 exporting manifest list sha256:6561bf0a8ef265d0e5a25da1283ba362aeba4b6ad69370b4b1322d4ac9af018b 0.0s done
+#14 naming to docker.io/library/scm-4220-service-b:1.0.0 done
+#14 unpacking to docker.io/library/scm-4220-service-b:1.0.0 0.0s done
+#14 DONE 0.2s
+=== Kind load and deploy ===
+Image: "scm-4220-service-a:1.0.0" with ID "sha256:4fb4c03e47f1056e618d0588a605ccadbb3e99f66068e19fae3171029e189334" not yet present on node "scm-4220-control-plane", loading...
+Image: "scm-4220-service-b:1.0.0" with ID "sha256:6561bf0a8ef265d0e5a25da1283ba362aeba4b6ad69370b4b1322d4ac9af018b" not yet present on node "scm-4220-control-plane", loading...
+namespace/scm-4220 unchanged
+deployment.apps/service-a unchanged
+service/service-a unchanged
+deployment.apps/service-b unchanged
+service/service-b unchanged
+=== Rollout checks ===
+deployment "service-a" successfully rolled out
+deployment "service-b" successfully rolled out
+NAME                         READY   STATUS    RESTARTS      AGE
+service-a-5d5b4dc9d4-77xhx   1/1     Running   1 (17m ago)   3h57m
+service-b-6946f86989-zz729   1/1     Running   1 (17m ago)   3h57m
